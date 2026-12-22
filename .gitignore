@@ -6,7 +6,6 @@
 .pub/
 /build/
 /coverage/
-/logs/
 .idea/
 *.iml
 *.log
@@ -18,4 +17,3 @@
 **/android/key.properties
 *.jks
 *.keystore
-/source.zip

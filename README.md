@@ -1,70 +1,60 @@
-<div dir="rtl">
+# MA'AK (معاك)
 
-# معاك – MA'AK (Flutter)
+A ride-booking app for people with disabilities, older adults and their caregivers, built with Flutter.
 
-تطبيق معاك كامل: 43 شاشة، والتنقل بينها، والـ design system. دي الواجهة ببيانات تجريبية، ولسه مفيش سيرفر.
+Riders describe the support they need once, and every booking is matched with a suitable vehicle and a prepared driver.
 
-## التشغيل
+> This is a front-end prototype. It runs on sample data and is not connected to a server yet.
 
-محتاج Flutter 3.19 أو أحدث. افتح الـ terminal جوه الفولدر ده:
+## Features
 
-</div>
+- **Booking:** destination search, map selection, vehicle choice and ride preferences
+- **Accessible matching:** vehicles compared by ramp, lift, space and boarding assistance
+- **Live trip:** driver details, arrival, tracking and trip progress
+- **Payments:** payment methods, receipt, rating and issue reports
+- **Accessibility:** needs profile, accessibility settings, voice assistant and communication tools
+- **Safety:** emergency screen, trusted contacts, trip sharing and caregiver mode
+
+The app has 43 screens that share one design system for colours, type and components.
+
+## Getting started
+
+Requires Flutter 3.19 or later. Tested with Flutter 3.50.4 on an Android emulator.
 
 ```
-flutter create --project-name maak --org com.maak --platforms android,ios .
 flutter pub get
-flutter analyze
-flutter test
 flutter run
 ```
 
-<div dir="rtl">
+## Tests
 
-أول أمر بيضيف فولدرات `android` و `ios`، ومش بيغيّر الكود الموجود.
+```
+flutter test
+```
 
-الكود اتكتب من غير ما يتجرب على Flutter SDK. عشان كده شغّل `flutter analyze` و `flutter test` قبل أي حاجة تانية.
+The tests open every screen at two phone sizes and fail on any layout overflow. They also check the opening flow and the three-second SOS hold.
 
-## اللي لسه مش حقيقي
-
-**زرار SOS مش بيبلّغ حد، و "Call Emergency Services" مش بيتصل بحد.** الاتنين في `lib/services/safety_service.dart` ولازم يتربطوا قبل ما أي حد يستخدم التطبيق.
-
-| الجزء | بيعمل إيه دلوقتي | مكانه |
-|---|---|---|
-| تسجيل الدخول والحسابات | بيدخل على طول من غير تحقق | `screens/onboarding` |
-| الخرايط والتتبع | رسومات ثابتة | `MapBackground` و `MapPreview` في `widgets/driver_info.dart` |
-| الاتصال بالسواق | رسالة على الشاشة | `callDriver` في `widgets/driver_info.dart` |
-| الدفع | بينقل لشاشة النجاح | `screens/payments` |
-| رفع الملفات والصور | رسالة على الشاشة | `driver_register_screen.dart` و `report_screen.dart` |
-| المساعد الصوتي والشات | محاكاة | `voice_screen.dart` و `chat_screen.dart` |
-| إعدادات الوصول واللغة | الاختيار بيتغير في الشاشة بس ومش بيتحفظ | `screens/profile` |
-
-## تنقلات بتحصل بالضغط لحد ما السيرفر يتربط
-
-| الشاشة | اضغط على | بيفتح |
-|---|---|---|
-| Finding Your Driver | Searching for Drivers... | Your Driver |
-| Your Driver is on the Way | العنوان اللي فوق | الرحلة |
-| الرحلة | الخط الصغير أعلى اللوحة | Trip in Progress |
-| Trip in Progress | ETA 10:35 AM | You've Arrived |
-| Trip Receipt | Thank you for riding with MA'AK | التقييم |
-| Choose Your Ride | السعر جنب Estimated Trip | Find Your Perfect Ride |
-| Trusted Contacts | النقط الثلاثة عند Sara | Caregiver Mode |
-
-شاشتين مالهمش زرار، لأنهم حالة "فاضي": `Routes.savedPlacesEmpty` و `Routes.notificationsEmpty`.
-
-## تنظيم الكود
-
-</div>
+## Project structure
 
 ```
 lib/
-  main.dart
-  routing/    routes.dart, app_router.dart
-  theme/      app_colors.dart, app_theme.dart
-  widgets/    shared widgets (import widgets.dart)
-  services/   safety_service.dart
+  main.dart     app entry point
+  routing/      route names and navigation
+  theme/        colours, text styles and shadows
+  widgets/      shared components
+  services/     emergency actions
   screens/
     onboarding/  booking/  ride/  payments/  profile/  safety/  advanced/
-assets/       images, illustrations (SVG), decor (SVG), fonts
-test/         widget_test.dart
+assets/         images, illustrations and fonts
+test/           widget tests
 ```
+
+## Current limitations
+
+- The SOS button and emergency call are simulated. **They do not contact anyone.**
+- Sign-in, payments, maps, chat, voice and file uploads are simulated.
+- Language and accessibility settings are not saved or applied across the app.
+
+## Fonts
+
+Poppins and IBM Plex Sans Arabic. Their licences are in `assets/fonts`.
