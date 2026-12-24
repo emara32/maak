@@ -70,3 +70,7 @@ Write the English text in the screen with `TrText` or `tr()`, and add its Arabic
 ## Fonts
 
 Poppins and IBM Plex Sans Arabic. Their licences are in `assets/fonts`.
+
+## Database
+
+The [`backend`](backend) folder holds the database for the future Laravel API: migrations, models, enums and seed data for MySQL 8. The entity relationship diagram is in [`backend/maak_erd.pdf`](backend/maak_erd.pdf).
