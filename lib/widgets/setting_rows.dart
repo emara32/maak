@@ -102,16 +102,20 @@ class SwitchRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(12, 14, 14, 12),
-      child: Row(
-        children: [
-          IconTile(icon, tone: tone),
-          const SizedBox(width: 14),
-          Expanded(child: _Titles(title, subtitle)),
-          const SizedBox(width: 12),
-          AppSwitch(on: on, onTap: onTap, label: title),
-        ],
+    return InkWell(
+      onTap: onTap,
+      excludeFromSemantics: true,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 14, 14, 12),
+        child: Row(
+          children: [
+            IconTile(icon, tone: tone),
+            const SizedBox(width: 14),
+            Expanded(child: _Titles(title, subtitle)),
+            const SizedBox(width: 12),
+            AppSwitch(on: on, onTap: onTap, label: title),
+          ],
+        ),
       ),
     );
   }

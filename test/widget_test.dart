@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_map/flutter_map.dart' as maps;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -8,7 +9,9 @@ import 'package:maak/routing/app_router.dart';
 import 'package:maak/routing/driver_routes.dart';
 import 'package:maak/routing/routes.dart';
 import 'package:maak/screens/onboarding/welcome_screen.dart';
+import 'package:maak/settings/access.dart';
 import 'package:maak/settings/app_settings.dart';
+import 'package:maak/widgets/live_map.dart';
 
 const _passengerRoutes = [
   Routes.splash,
@@ -58,6 +61,16 @@ const _passengerRoutes = [
 
 const _routes = [..._passengerRoutes, ...DriverRoutes.all];
 
+/// A map without internet: every street picture is empty.
+class _NoTiles extends maps.TileProvider {
+  @override
+  ImageProvider getImage(
+    maps.TileCoordinates coordinates,
+    maps.TileLayer options,
+  ) =>
+      MemoryImage(maps.TileProvider.transparentImage);
+}
+
 void main() {
   // Without the real fonts, tests use wide square letters that overflow.
   setUpAll(() async {
@@ -72,6 +85,7 @@ void main() {
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
+    LiveMap.enabled = false;
     AppSettings.instance.reset();
   });
 
@@ -110,6 +124,126 @@ void main() {
           await tester.pumpWidget(const SizedBox());
         });
       }
+    });
+  }
+
+  // Everything on: the largest text, bigger buttons and high contrast.
+  const allOn = Access(
+    textSize: 3,
+    on: {
+      Access.highContrast,
+      Access.reduceMotion,
+      Access.screenReader,
+      Access.largeTargets,
+      Access.simple,
+      Access.moreTime,
+      Access.voiceGuidance,
+      Access.spokenNotifications,
+      Access.visualNotifications,
+      Access.writtenCommunication,
+    },
+  );
+  for (final language in const ['en', 'ar']) {
+    for (final route in _routes) {
+      testWidgets('$route fits a small phone with all help on ($language)',
+          (tester) async {
+        AppSettings.instance.reset(
+          language: language,
+          mode: ThemeMode.dark,
+          access: allOn,
+        );
+        usePhone(tester, const Size(360, 640));
+        await tester.pumpWidget(MaakApp(initialRoute: route));
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      });
+    }
+  }
+
+  testWidgets('accessibility choices apply to the app and are kept',
+      (tester) async {
+    usePhone(tester, const Size(440, 956));
+    await tester.pumpWidget(const MaakApp(initialRoute: Routes.accessSettings));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('High Contrast Mode'));
+    await tester.scrollUntilVisible(find.text('Save Settings'), 300);
+    await tester.tap(find.text('Save Settings'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(AppSettings.instance.access.has(Access.highContrast), isTrue);
+
+    AppSettings.instance.reset();
+    await AppSettings.instance.load();
+    expect(AppSettings.instance.access.has(Access.highContrast), isTrue);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('simplified navigation leaves only the main choices on home',
+      (tester) async {
+    AppSettings.instance.reset(access: allOn);
+    usePhone(tester, const Size(440, 956));
+    await tester.pumpWidget(const MaakApp(initialRoute: Routes.home));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Quick Actions'), findsNothing);
+    expect(find.text('Book a Ride'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the phone voice reads ride updates', (tester) async {
+    final said = <Object?>[];
+    const channel = MethodChannel('maak/voice');
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel,
+        (call) async {
+      said.add((call.arguments as Map)['text']);
+      return null;
+    });
+    AppSettings.instance.reset(access: allOn);
+    usePhone(tester, const Size(440, 956));
+    await tester.pumpWidget(const MaakApp(initialRoute: Routes.arriving));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(said, ['Your driver is arriving in 3 minutes.']);
+    tester.binding.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, null);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  for (final route in const [
+    Routes.mapSelect,
+    Routes.rideSelect,
+    Routes.driverDetails,
+    Routes.arriving,
+    Routes.tracking,
+    Routes.tripProgress,
+    Routes.savedPlaces,
+    Routes.shareTrip,
+    DriverRoutes.home,
+    DriverRoutes.demand,
+    DriverRoutes.requestAlert,
+    DriverRoutes.requestDetails,
+    DriverRoutes.toPickup,
+    DriverRoutes.arrived,
+    DriverRoutes.activeTrip,
+    DriverRoutes.tripDetails,
+  ]) {
+    testWidgets('$route shows the live map and its source', (tester) async {
+      LiveMap.enabled = true;
+      LiveMap.tiles = _NoTiles.new;
+      usePhone(tester, const Size(440, 956));
+      await tester.pumpWidget(MaakApp(initialRoute: route));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+      expect(find.byType(LiveMap, skipOffstage: false), findsWidgets);
+      expect(
+        find.text('© OpenStreetMap contributors', skipOffstage: false),
+        findsOneWidget,
+      );
+      MapRemote.instance.zoom(1);
+      MapRemote.instance.recenter();
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 12));
     });
   }
 

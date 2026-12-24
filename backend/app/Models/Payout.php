@@ -46,12 +46,12 @@ class Payout extends Model
 
     public function driver(): BelongsTo
     {
-        return $this->belongsTo(Driver::class);
+        return $this->belongsTo(Driver::class)->withTrashed();
     }
 
     public function account(): BelongsTo
     {
-        return $this->belongsTo(PayoutAccount::class, 'payout_account_id');
+        return $this->belongsTo(PayoutAccount::class, 'payout_account_id')->withTrashed();
     }
 
     public function walletTransactions(): HasMany

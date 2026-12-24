@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../theme/app_colors.dart';
+import 'access.dart';
 
-/// Language and appearance, kept on the phone between visits.
+/// Language, appearance and accessibility, kept on the phone between visits.
 ///
 /// The app speaks two languages: English and Arabic.
 class AppSettings extends ChangeNotifier with WidgetsBindingObserver {
@@ -14,13 +15,18 @@ class AppSettings extends ChangeNotifier with WidgetsBindingObserver {
   static const languages = ['en', 'ar'];
   static const _languageKey = 'language';
   static const _modeKey = 'appearance';
+  static const _textKey = 'text_size';
+  static const _voiceKey = 'voice_speed';
+  static const _accessKey = 'accessibility';
 
   String _language = 'en';
   ThemeMode _mode = ThemeMode.light;
+  Access _access = const Access();
 
   String get language => _language;
   bool get isArabic => _language == 'ar';
   ThemeMode get mode => _mode;
+  Access get access => _access;
   Locale get locale => Locale(_language);
 
   bool get isDark => switch (_mode) {
@@ -42,10 +48,16 @@ class AppSettings extends ChangeNotifier with WidgetsBindingObserver {
       for (final option in ThemeMode.values) {
         if (option.name == mode) _mode = option;
       }
+      const start = Access();
+      _access = Access(
+        textSize: (store.getInt(_textKey) ?? start.textSize).clamp(0, 3),
+        voiceSpeed: (store.getInt(_voiceKey) ?? start.voiceSpeed).clamp(0, 2),
+        on: store.getStringList(_accessKey)?.toSet() ?? start.on,
+      );
     } catch (_) {
       // Without storage the app still opens, in English and light.
     }
-    AppColor.dark = isDark;
+    _apply();
   }
 
   void setLanguage(String language) {
@@ -60,12 +72,31 @@ class AppSettings extends ChangeNotifier with WidgetsBindingObserver {
     _changed(_modeKey, mode.name);
   }
 
+  Future<void> setAccess(Access access) async {
+    _access = access;
+    _apply();
+    notifyListeners();
+    try {
+      final store = await SharedPreferences.getInstance();
+      await store.setInt(_textKey, access.textSize);
+      await store.setInt(_voiceKey, access.voiceSpeed);
+      await store.setStringList(_accessKey, access.on.toList());
+    } catch (_) {
+      // The choices still apply until the app closes.
+    }
+  }
+
   /// Puts everything back to the start. Used by tests.
   @visibleForTesting
-  void reset({String language = 'en', ThemeMode mode = ThemeMode.light}) {
+  void reset({
+    String language = 'en',
+    ThemeMode mode = ThemeMode.light,
+    Access access = const Access(),
+  }) {
     _language = language;
     _mode = mode;
-    AppColor.dark = isDark;
+    _access = access;
+    _apply();
   }
 
   @override
@@ -73,6 +104,11 @@ class AppSettings extends ChangeNotifier with WidgetsBindingObserver {
     if (_mode != ThemeMode.system) return;
     AppColor.dark = isDark;
     notifyListeners();
+  }
+
+  void _apply() {
+    AppColor.dark = isDark;
+    AppColor.strong = _access.has(Access.highContrast);
   }
 
   void _changed(String key, String value) {

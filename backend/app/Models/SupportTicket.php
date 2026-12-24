@@ -52,7 +52,7 @@ class SupportTicket extends Model
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class)->withTrashed();
     }
 
     public function category(): BelongsTo
@@ -67,7 +67,7 @@ class SupportTicket extends Model
 
     public function aboutUser(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'about_user_id');
+        return $this->belongsTo(User::class, 'about_user_id')->withTrashed();
     }
 
     public function rating(): BelongsTo

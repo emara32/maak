@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\PaymentType;
 use App\Enums\TripStatus;
+use App\Exceptions\ApiError;
 use App\Models\Concerns\HasNumber;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -12,7 +13,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\DB;
-use LogicException;
 
 class Trip extends Model
 {
@@ -104,22 +104,22 @@ class Trip extends Model
 
     public function passenger(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'passenger_id');
+        return $this->belongsTo(User::class, 'passenger_id')->withTrashed();
     }
 
     public function bookedBy(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'booked_by_id');
+        return $this->belongsTo(User::class, 'booked_by_id')->withTrashed();
     }
 
     public function driver(): BelongsTo
     {
-        return $this->belongsTo(Driver::class);
+        return $this->belongsTo(Driver::class)->withTrashed();
     }
 
     public function vehicle(): BelongsTo
     {
-        return $this->belongsTo(Vehicle::class);
+        return $this->belongsTo(Vehicle::class)->withTrashed();
     }
 
     public function vehicleType(): BelongsTo
@@ -208,7 +208,7 @@ class Trip extends Model
         DB::transaction(function () use ($status, $by, $details) {
             $current = static::lockForUpdate()->findOrFail($this->id)->status;
             if (! $current->canMoveTo($status)) {
-                throw new LogicException("Trip {$this->number} cannot move from {$current->value} to {$status->value}.");
+                throw new ApiError('wrong_step', 'This step is not possible now.', 409);
             }
 
             $this->status = $status;
@@ -226,6 +226,19 @@ class Trip extends Model
             $this->save();
             $this->events()->create(['status' => $status, 'user_id' => $by?->id, 'details' => $details ?: null]);
         });
+    }
+
+    /** The passenger, whoever booked it, the driver, and a caregiver who may follow trips. */
+    public function isVisibleTo(User $user): bool
+    {
+        return $this->hasPassengerSide($user)
+            || $this->driver?->user_id === $user->id
+            || $user->passengerLinks()->where(['passenger_id' => $this->passenger_id, 'status' => 'active', 'can_track' => true])->exists();
+    }
+
+    public function hasPassengerSide(User $user): bool
+    {
+        return in_array($user->id, [$this->passenger_id, $this->booked_by_id], true);
     }
 
     public function scopeActive(Builder $query): void

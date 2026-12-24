@@ -3,12 +3,14 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../l10n/tr.dart';
+import '../../maps/places.dart';
 import '../../settings/app_settings.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../app_icons.dart';
 import '../app_screen.dart';
 import '../buttons.dart';
+import '../live_map.dart';
 import '../motion.dart';
 import '../tr_text.dart';
 import 'driver_nav.dart';
@@ -34,12 +36,12 @@ class MapMark {
   final MarkKind kind;
 }
 
-/// A sample street map, drawn in the colours of the current appearance.
-///
-/// Replace it with a real map when the app is connected to a map service.
+/// The map of a driver screen: the live map of [scene], or a drawn street map
+/// in the colours of the current appearance.
 class DriverMap extends StatelessWidget {
   const DriverMap({
     super.key,
+    required this.scene,
     required this.label,
     this.width,
     this.height,
@@ -51,6 +53,8 @@ class DriverMap extends StatelessWidget {
     this.names = true,
     this.shift = 0,
   });
+
+  final MapScene scene;
 
   /// Read by screen readers.
   final String label;
@@ -74,6 +78,19 @@ class DriverMap extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (LiveMap.enabled) {
+      return SizedBox(
+        width: width,
+        height: height,
+        child: LiveMap(
+          scene,
+          label: label,
+          routeColor: routeColor,
+          page:
+              context.findAncestorWidgetOfExactType<DriverMapPage>() != null,
+        ),
+      );
+    }
     return Semantics(
       image: true,
       label: tr(label),
@@ -331,6 +348,11 @@ class DriverMapPage extends StatelessWidget {
                 Expanded(
                   child: Stack(
                     children: [
+                      const PositionedDirectional(
+                        bottom: 1,
+                        start: 6,
+                        child: MapCredit(),
+                      ),
                       if (sos) ...const [
                         PositionedDirectional(
                           bottom: 18,
@@ -449,7 +471,10 @@ class LocateButton extends StatelessWidget {
       size: size,
       color: AppColors.turquoiseText,
       shadow: true,
-      onTap: () => showMessage(context, 'Map centred on your vehicle.'),
+      onTap: () {
+        MapRemote.instance.recenter();
+        showMessage(context, 'Map centred on your vehicle.');
+      },
     );
   }
 }

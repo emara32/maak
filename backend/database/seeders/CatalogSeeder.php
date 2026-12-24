@@ -188,6 +188,7 @@ class CatalogSeeder extends Seeder
         // Values staff already changed are kept.
         foreach ([
             ['service_fee_percent', 15, 'Taken from each trip fare. Not from tips or waiting fees'],
+            ['search_minutes', 5, 'How long to look for a driver before giving up'],
             ['offer_seconds', 12, 'Time a driver has to answer a request'],
             ['free_waiting_minutes', 10, 'Before a driver can cancel as no-show'],
             ['no_show_fee', 20, 'Paid to the driver, EGP'],

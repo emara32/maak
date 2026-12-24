@@ -323,6 +323,7 @@ class DriverTripDetailsScreen extends StatelessWidget {
       children: [
         const PictureFrame(
           child: DriverMap(
+            scene: MapScene.trip,
             label: 'Trip route',
             height: 128,
             area: Size(480, 300),

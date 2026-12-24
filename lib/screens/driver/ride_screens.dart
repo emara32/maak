@@ -13,6 +13,7 @@ class DriverRequestAlertScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return DriverMapPage(
       map: const DriverMap(
+        scene: MapScene.arriving,
         label: 'Map with the pickup point',
         area: Size(440, 560),
         route: [Offset(300, 390), Offset(300, 292), Offset(86, 292)],
@@ -153,6 +154,7 @@ class DriverRequestDetailsScreen extends StatelessWidget {
       children: [
         PictureFrame(
           child: DriverMap(
+            scene: MapScene.trip,
             label: 'Route from Nasr City to Cairo University',
             height: 128,
             area: Size(440, 300),
@@ -501,6 +503,7 @@ class DriverToPickupScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return const DriverMapPage(
       map: DriverMap(
+        scene: MapScene.arriving,
         label: 'Route to the pickup point',
         area: Size(440, 720),
         route: [
@@ -546,6 +549,7 @@ class DriverArrivedScreen extends StatelessWidget {
     return DriverMapPage(
       sos: true,
       map: const DriverMap(
+        scene: MapScene.arrived,
         label: 'You are at the pickup point',
         area: Size(440, 600),
         shift: 70,
@@ -737,6 +741,7 @@ class DriverActiveTripScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return DriverMapPage(
       map: const DriverMap(
+        scene: MapScene.riding,
         label: 'Live route to Cairo University',
         area: Size(440, 760),
         route: [

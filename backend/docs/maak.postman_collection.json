@@ -1,0 +1,4249 @@
+{
+ "info": {
+  "name": "MA'AK API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "auth": {
+  "type": "bearer",
+  "bearer": [
+   {
+    "key": "token",
+    "value": "{{token}}",
+    "type": "string"
+   }
+  ]
+ },
+ "event": [
+  {
+   "listen": "prerequest",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "pm.request.headers.upsert({key: 'Accept-Language', value: pm.collectionVariables.get('lang')});",
+     "pm.request.headers.upsert({key: 'Accept', value: 'application/json'});"
+    ]
+   }
+  }
+ ],
+ "variable": [
+  {
+   "key": "url",
+   "value": "http://localhost:8000/api/v1"
+  },
+  {
+   "key": "token",
+   "value": ""
+  },
+  {
+   "key": "lang",
+   "value": "ar"
+  }
+ ],
+ "item": [
+  {
+   "name": "Auth",
+   "item": [
+    {
+     "name": "POST auth/register",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "حساب جديد. بيرجّع التوكن، وبيبعت كود على الموبايل",
+      "url": {
+       "raw": "{{url}}/auth/register",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "auth",
+        "register"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Ahmed Mohamed\",\n  \"phone\": \"010 1234 5678\",\n  \"email\": \"Ahmed@Example.com\",\n  \"password\": \"secret-pass\",\n  \"password_confirmation\": \"secret-pass\",\n  \"role\": \"passenger\",\n  \"device\": {\n    \"app\": \"passenger\",\n    \"platform\": \"android\",\n    \"name\": \"Samsung A54\",\n    \"app_version\": \"1.1.0\",\n    \"push_token\": \"push-1\"\n  }\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const d = pm.response.json().data;",
+         "if (d && d.token) pm.collectionVariables.set('token', d.token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "POST auth/login",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "الدخول بالموبايل أو الإيميل. لو التحقق بخطوتين شغال بيرجّع `challenge` بدل التوكن",
+      "url": {
+       "raw": "{{url}}/auth/login",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "auth",
+        "login"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"login\": \"ahmed@example.com\",\n  \"password\": \"password\",\n  \"device\": {\n    \"app\": \"passenger\",\n    \"platform\": \"android\"\n  }\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const d = pm.response.json().data;",
+         "if (d && d.token) pm.collectionVariables.set('token', d.token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "POST auth/google",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "الدخول بجوجل. ابعت الـ `id_token` اللي رجع من `google_sign_in`",
+      "url": {
+       "raw": "{{url}}/auth/google",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "auth",
+        "google"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"id_token\": \"abc...\",\n  \"role\": \"passenger\",\n  \"device\": {\n    \"app\": \"passenger\",\n    \"platform\": \"android\",\n    \"name\": \"Samsung A54\",\n    \"app_version\": \"1.1.0\",\n    \"push_token\": \"push-1\"\n  }\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const d = pm.response.json().data;",
+         "if (d && d.token) pm.collectionVariables.set('token', d.token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "POST auth/two-factor",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "الخطوة التانية: الكود أو كود احتياطي",
+      "url": {
+       "raw": "{{url}}/auth/two-factor",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "auth",
+        "two-factor"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"challenge\": \"abc...\",\n  \"code\": \"cqfq-sndd\",\n  \"device\": {\n    \"app\": \"passenger\",\n    \"platform\": \"android\",\n    \"name\": \"Samsung A54\",\n    \"app_version\": \"1.1.0\",\n    \"push_token\": \"push-1\"\n  }\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const d = pm.response.json().data;",
+         "if (d && d.token) pm.collectionVariables.set('token', d.token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "POST auth/forgot-password",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "كود لنسيان كلمة السر",
+      "url": {
+       "raw": "{{url}}/auth/forgot-password",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "auth",
+        "forgot-password"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"login\": \"+201999999999\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST auth/reset-password",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "كلمة سر جديدة بالكود. بيخرّج كل الأجهزة",
+      "url": {
+       "raw": "{{url}}/auth/reset-password",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "auth",
+        "reset-password"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"login\": \"+201000010005\",\n  \"code\": \"989783\",\n  \"password\": \"new-secret\",\n  \"password_confirmation\": \"new-secret\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST auth/logout",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "خروج من الجهاز ده",
+      "url": {
+       "raw": "{{url}}/auth/logout",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "auth",
+        "logout"
+       ],
+       "variable": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Catalog",
+   "item": [
+    {
+     "name": "GET catalog",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "كل القوائم في طلب واحد. اطلبه لما التطبيق يفتح",
+      "url": {
+       "raw": "{{url}}/catalog",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "catalog"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "GET faqs",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "الأسئلة الشائعة",
+      "url": {
+       "raw": "{{url}}/faqs?audience=driver",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "faqs"
+       ],
+       "query": [
+        {
+         "key": "audience",
+         "value": "driver"
+        }
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "GET safety-guides",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "إرشادات السلامة للسائق",
+      "url": {
+       "raw": "{{url}}/safety-guides",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "safety-guides"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "GET version",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "هل لازم تحديث؟ وهل في صيانة؟",
+      "url": {
+       "raw": "{{url}}/version?app=driver&platform=android&version=0.9",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "version"
+       ],
+       "query": [
+        {
+         "key": "app",
+         "value": "driver"
+        },
+        {
+         "key": "platform",
+         "value": "android"
+        },
+        {
+         "key": "version",
+         "value": "0.9"
+        }
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "GET legal/{type}",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "الشروط أو الخصوصية أو اتفاقية السائق",
+      "url": {
+       "raw": "{{url}}/legal/:type?audience=passenger",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "legal",
+        ":type"
+       ],
+       "query": [
+        {
+         "key": "audience",
+         "value": "passenger"
+        }
+       ],
+       "variable": [
+        {
+         "key": "type",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST legal/{document}/accept",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "الموافقة على نسخة",
+      "url": {
+       "raw": "{{url}}/legal/:document/accept",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "legal",
+        ":document",
+        "accept"
+       ],
+       "variable": [
+        {
+         "key": "document",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Account",
+   "item": [
+    {
+     "name": "GET me",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "بياناتي",
+      "url": {
+       "raw": "{{url}}/me",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "PATCH me",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "description": "تعديل الاسم واسم المستخدم وتاريخ الميلاد",
+      "url": {
+       "raw": "{{url}}/me",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Ahmed M.\",\n  \"username\": \"ahmed_m\",\n  \"date_of_birth\": \"1998-05-12\",\n  \"staff_role\": \"admin\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST me/avatar",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "صورة الحساب",
+      "url": {
+       "raw": "{{url}}/me/avatar",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "avatar"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "photo",
+         "type": "file",
+         "src": []
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "PUT me/password",
+     "request": {
+      "method": "PUT",
+      "header": [],
+      "description": "تغيير كلمة السر",
+      "url": {
+       "raw": "{{url}}/me/password",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "password"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"current_password\": \"secret-pass\",\n  \"password\": \"another-pass\",\n  \"password_confirmation\": \"another-pass\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST me/code",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "كود لتأكيد أو تغيير الموبايل أو الإيميل",
+      "url": {
+       "raw": "{{url}}/me/code",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "code"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"channel\": \"phone\",\n  \"value\": \"01055555555\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST me/code/confirm",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "تأكيد الكود",
+      "url": {
+       "raw": "{{url}}/me/code/confirm",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "code",
+        "confirm"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"channel\": \"phone\",\n  \"value\": \"01055555555\",\n  \"code\": \"603888\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET me/settings",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "اللغة والمظهر وإعدادات سهولة الاستخدام",
+      "url": {
+       "raw": "{{url}}/me/settings",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "settings"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "PATCH me/settings",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "description": "تعديل الإعدادات",
+      "url": {
+       "raw": "{{url}}/me/settings",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "settings"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"locale\": \"ar\",\n  \"theme\": \"dark\",\n  \"text_size\": \"large\",\n  \"high_contrast\": true\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET me/notification-preferences",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "أنواع الإشعارات",
+      "url": {
+       "raw": "{{url}}/me/notification-preferences",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "notification-preferences"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "PUT me/notification-preferences",
+     "request": {
+      "method": "PUT",
+      "header": [],
+      "description": "فتح أو قفل نوع",
+      "url": {
+       "raw": "{{url}}/me/notification-preferences",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "notification-preferences"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"topics\": {\n    \"offers\": false\n  }\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST me/two-factor",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "بدء تفعيل التحقق بخطوتين",
+      "url": {
+       "raw": "{{url}}/me/two-factor",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "two-factor"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"method\": \"sms\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST me/two-factor/confirm",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "تأكيد التفعيل، وبيرجّع الأكواد الاحتياطية مرة واحدة",
+      "url": {
+       "raw": "{{url}}/me/two-factor/confirm",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "two-factor",
+        "confirm"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"method\": \"sms\",\n  \"code\": \"722247\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "DELETE me/two-factor",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "description": "إيقافه",
+      "url": {
+       "raw": "{{url}}/me/two-factor",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "two-factor"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"password\": \"secret-pass\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET me/devices",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "الأجهزة المسجلة",
+      "url": {
+       "raw": "{{url}}/me/devices",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "devices"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "PATCH me/devices/current",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "description": "تحديث الـ push token",
+      "url": {
+       "raw": "{{url}}/me/devices/current",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "devices",
+        "current"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"push_token\": \"push-2\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "DELETE me/devices/{device}",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "description": "خروج من جهاز",
+      "url": {
+       "raw": "{{url}}/me/devices/:device",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "devices",
+        ":device"
+       ],
+       "variable": [
+        {
+         "key": "device",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "DELETE me/devices/others",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "description": "خروج من كل الأجهزة التانية",
+      "url": {
+       "raw": "{{url}}/me/devices/others",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "devices",
+        "others"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST me/pause",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "إيقاف الحساب مؤقتًا",
+      "url": {
+       "raw": "{{url}}/me/pause",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "pause"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"until\": \"2026-12-31T15:47:59+00:00\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST me/resume",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "رجوع الحساب أو إلغاء طلب الحذف",
+      "url": {
+       "raw": "{{url}}/me/resume",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "resume"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "DELETE me",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "description": "طلب حذف الحساب (بيتمسح بعد 30 يوم)",
+      "url": {
+       "raw": "{{url}}/me",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"password\": \"secret-pass\",\n  \"reason\": \"other\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET me/data",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "تنزيل كل بياناتي",
+      "url": {
+       "raw": "{{url}}/me/data",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "data"
+       ],
+       "variable": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Passenger",
+   "item": [
+    {
+     "name": "GET me/accessibility",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "احتياجاتي",
+      "url": {
+       "raw": "{{url}}/me/accessibility",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "accessibility"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "PUT me/accessibility",
+     "request": {
+      "method": "PUT",
+      "header": [],
+      "description": "تعديل الاحتياجات والملاحظات",
+      "url": {
+       "raw": "{{url}}/me/accessibility",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "accessibility"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"needs\": [\n    \"wheelchair_user\"\n  ],\n  \"notes\": \"Folding wheelchair\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET me/places",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "الأماكن المحفوظة",
+      "url": {
+       "raw": "{{url}}/me/places",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "places"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST me/places",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "مكان جديد. بيت وشغل واحد بس",
+      "url": {
+       "raw": "{{url}}/me/places",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "places"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"New home\",\n  \"type\": \"home\",\n  \"address\": \"Nasr City\",\n  \"latitude\": 30.05,\n  \"longitude\": 31.33\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PATCH me/places/{place}",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "description": "تعديل مكان",
+      "url": {
+       "raw": "{{url}}/me/places/:place",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "places",
+        ":place"
+       ],
+       "variable": [
+        {
+         "key": "place",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"My home\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "DELETE me/places/{place}",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "description": "حذف مكان",
+      "url": {
+       "raw": "{{url}}/me/places/:place",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "places",
+        ":place"
+       ],
+       "variable": [
+        {
+         "key": "place",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET me/places/recent",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "آخر أماكن روحتها",
+      "url": {
+       "raw": "{{url}}/me/places/recent",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "places",
+        "recent"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "GET me/contacts",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "جهات الاتصال الموثوقة",
+      "url": {
+       "raw": "{{url}}/me/contacts",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "contacts"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST me/contacts",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "إضافة",
+      "url": {
+       "raw": "{{url}}/me/contacts",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "contacts"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Sara\",\n  \"phone\": \"01066666666\",\n  \"relationship\": \"Sister\",\n  \"is_primary\": true\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PATCH me/contacts/{contact}",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "description": "تعديل",
+      "url": {
+       "raw": "{{url}}/me/contacts/:contact",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "contacts",
+        ":contact"
+       ],
+       "variable": [
+        {
+         "key": "contact",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"notify_on_sos\": false\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "DELETE me/contacts/{contact}",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "description": "حذف",
+      "url": {
+       "raw": "{{url}}/me/contacts/:contact",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "contacts",
+        ":contact"
+       ],
+       "variable": [
+        {
+         "key": "contact",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET me/payment-methods",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "الكروت والمحافظ",
+      "url": {
+       "raw": "{{url}}/me/payment-methods",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "payment-methods"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST me/payment-methods",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "إضافة بالـ token بتاع شركة الدفع، مش رقم الكارت",
+      "url": {
+       "raw": "{{url}}/me/payment-methods",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "payment-methods"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"type\": \"card\",\n  \"token\": \"tok_ok\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PUT me/payment-methods/{method}/default",
+     "request": {
+      "method": "PUT",
+      "header": [],
+      "description": "الأساسي",
+      "url": {
+       "raw": "{{url}}/me/payment-methods/:method/default",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "payment-methods",
+        ":method",
+        "default"
+       ],
+       "variable": [
+        {
+         "key": "method",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "DELETE me/payment-methods/{method}",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "description": "حذف",
+      "url": {
+       "raw": "{{url}}/me/payment-methods/:method",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "payment-methods",
+        ":method"
+       ],
+       "variable": [
+        {
+         "key": "method",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET me/caregivers",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "المرافقين، والناس اللي أنا مرافقهم",
+      "url": {
+       "raw": "{{url}}/me/caregivers",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "caregivers"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST me/caregivers",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "دعوة مرافق برقم موبايله",
+      "url": {
+       "raw": "{{url}}/me/caregivers",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "caregivers"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"phone\": \"+201000010097\",\n  \"can_book\": true,\n  \"can_view_contacts\": true\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PATCH me/caregivers/{link}",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "description": "المرافق يوافق، أو الراكب يغيّر الصلاحيات",
+      "url": {
+       "raw": "{{url}}/me/caregivers/:link",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "caregivers",
+        ":link"
+       ],
+       "variable": [
+        {
+         "key": "link",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"accept\": true,\n  \"can_view_trips\": true\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "DELETE me/caregivers/{link}",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "description": "إنهاء المرافقة",
+      "url": {
+       "raw": "{{url}}/me/caregivers/:link",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "me",
+        "caregivers",
+        ":link"
+       ],
+       "variable": [
+        {
+         "key": "link",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET passengers/{passenger}/accessibility",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "المرافق يشوف احتياجات الراكب",
+      "url": {
+       "raw": "{{url}}/passengers/:passenger/accessibility",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "passengers",
+        ":passenger",
+        "accessibility"
+       ],
+       "variable": [
+        {
+         "key": "passenger",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "PUT passengers/{passenger}/accessibility",
+     "request": {
+      "method": "PUT",
+      "header": [],
+      "description": "المرافق يعدّلها",
+      "url": {
+       "raw": "{{url}}/passengers/:passenger/accessibility",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "passengers",
+        ":passenger",
+        "accessibility"
+       ],
+       "variable": [
+        {
+         "key": "passenger",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"needs\": [\n    \"ramp\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET passengers/{passenger}/contacts",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "المرافق يشوف جهات الاتصال",
+      "url": {
+       "raw": "{{url}}/passengers/:passenger/contacts",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "passengers",
+        ":passenger",
+        "contacts"
+       ],
+       "variable": [
+        {
+         "key": "passenger",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Trips",
+   "item": [
+    {
+     "name": "POST trips/estimate",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "السعر لكل نوع قبل الحجز",
+      "url": {
+       "raw": "{{url}}/trips/estimate",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "trips",
+        "estimate"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"pickup\": {\n    \"latitude\": 30.0561,\n    \"longitude\": 31.33\n  },\n  \"dropoff\": {\n    \"latitude\": 30.0276,\n    \"longitude\": 31.2101\n  }\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST trips",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "حجز رحلة دلوقتي أو في ميعاد (`scheduled_at`)",
+      "url": {
+       "raw": "{{url}}/trips",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "trips"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"scheduled_at\": \"2026-12-25T15:48:03+00:00\",\n  \"pickup\": {\n    \"name\": \"Nasr City\",\n    \"address\": \"12 El Nasr Street\",\n    \"latitude\": 30.0561,\n    \"longitude\": 31.33\n  },\n  \"dropoff\": {\n    \"name\": \"Cairo University\",\n    \"address\": \"Main gate, Giza\",\n    \"latitude\": 30.0276,\n    \"longitude\": 31.2101\n  },\n  \"vehicle_type\": \"accessible_van\",\n  \"payment_type\": \"cash\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET trips",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "رحلاتي. الفلتر: `upcoming` أو `completed` أو `cancelled`",
+      "url": {
+       "raw": "{{url}}/trips?filter=completed",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "trips"
+       ],
+       "query": [
+        {
+         "key": "filter",
+         "value": "completed"
+        }
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "GET trips/current",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "الرحلة الشغالة دلوقتي",
+      "url": {
+       "raw": "{{url}}/trips/current",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "trips",
+        "current"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "GET trips/{trip}",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "تفاصيل الرحلة ومكان السائق. اطلبه كل 3 ثواني أثناء البحث والرحلة",
+      "url": {
+       "raw": "{{url}}/trips/:trip",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "trips",
+        ":trip"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST trips/{trip}/cancel",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "إلغاء",
+      "url": {
+       "raw": "{{url}}/trips/:trip/cancel",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "trips",
+        ":trip",
+        "cancel"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"reason\": \"changed_plans\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET trips/{trip}/receipt",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "الإيصال",
+      "url": {
+       "raw": "{{url}}/trips/:trip/receipt",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "trips",
+        ":trip",
+        "receipt"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST trips/{trip}/pay",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "دفع تاني لو الدفع فشل",
+      "url": {
+       "raw": "{{url}}/trips/:trip/pay",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "trips",
+        ":trip",
+        "pay"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"payment_method_id\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST trips/{trip}/tip",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "إكرامية",
+      "url": {
+       "raw": "{{url}}/trips/:trip/tip",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "trips",
+        ":trip",
+        "tip"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"amount\": 15,\n  \"payment_method_id\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST trips/{trip}/rating",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "التقييم، للراكب والسائق",
+      "url": {
+       "raw": "{{url}}/trips/:trip/rating",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "trips",
+        ":trip",
+        "rating"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"stars\": 5,\n  \"comment\": \"Very kind\",\n  \"tags\": [\n    \"helpful\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST trips/{trip}/shares",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "مشاركة رابط المتابعة",
+      "url": {
+       "raw": "{{url}}/trips/:trip/shares",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "trips",
+        ":trip",
+        "shares"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"contact_ids\": [\n    1\n  ],\n  \"minutes\": 60\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "DELETE trips/{trip}/shares/{share}",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "description": "إيقاف المشاركة",
+      "url": {
+       "raw": "{{url}}/trips/:trip/shares/:share",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "trips",
+        ":trip",
+        "shares",
+        ":share"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        },
+        {
+         "key": "share",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET shared/{token}",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "اللي بيفتح الرابط بيشوف ده، من غير حساب",
+      "url": {
+       "raw": "{{url}}/shared/:token",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "shared",
+        ":token"
+       ],
+       "variable": [
+        {
+         "key": "token",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET trips/{trip}/messages",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "رسائل الرحلة. `after` بيجيب الجديد بس",
+      "url": {
+       "raw": "{{url}}/trips/:trip/messages",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "trips",
+        ":trip",
+        "messages"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST trips/{trip}/messages",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "رسالة أو ملف أو تسجيل صوت",
+      "url": {
+       "raw": "{{url}}/trips/:trip/messages",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "trips",
+        ":trip",
+        "messages"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"body\": \"I am at the gate\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Notifications",
+   "item": [
+    {
+     "name": "GET notifications",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "الإشعارات وعدد غير المقروء",
+      "url": {
+       "raw": "{{url}}/notifications",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "notifications"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST notifications/{id}/read",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "قراءة إشعار",
+      "url": {
+       "raw": "{{url}}/notifications/:id/read",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "notifications",
+        ":id",
+        "read"
+       ],
+       "variable": [
+        {
+         "key": "id",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST notifications/read",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "قراءة الكل",
+      "url": {
+       "raw": "{{url}}/notifications/read",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "notifications",
+        "read"
+       ],
+       "variable": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Safety and support",
+   "item": [
+    {
+     "name": "POST sos",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "SOS: بيبلّغ جهات الاتصال وفريق الأمان. **مابيتصلش بالشرطة ولا الإسعاف**",
+      "url": {
+       "raw": "{{url}}/sos",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "sos"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"latitude\": 30.05,\n  \"longitude\": 31.33\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET sos/{alert}",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "حالة البلاغ",
+      "url": {
+       "raw": "{{url}}/sos/:alert",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "sos",
+        ":alert"
+       ],
+       "variable": [
+        {
+         "key": "alert",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST sos/{alert}/safe",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "أنا بخير",
+      "url": {
+       "raw": "{{url}}/sos/:alert/safe",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "sos",
+        ":alert",
+        "safe"
+       ],
+       "variable": [
+        {
+         "key": "alert",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET tickets",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "بلاغاتي وأسئلتي",
+      "url": {
+       "raw": "{{url}}/tickets",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "tickets"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST tickets",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "سؤال أو مشكلة أو حادث أو بلاغ",
+      "url": {
+       "raw": "{{url}}/tickets",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "tickets"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"kind\": \"accident\",\n  \"description\": \"A car hit us from behind\",\n  \"has_injury\": false,\n  \"details\": {\n    \"other_plate\": \"XYZ 1\",\n    \"police_called\": true\n  },\n  \"occurred_at\": \"2026-12-24T14:48:01+00:00\",\n  \"location\": \"Salah Salem\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET tickets/{ticket}",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "التفاصيل",
+      "url": {
+       "raw": "{{url}}/tickets/:ticket",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "tickets",
+        ":ticket"
+       ],
+       "variable": [
+        {
+         "key": "ticket",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET tickets/{ticket}/messages",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "الردود",
+      "url": {
+       "raw": "{{url}}/tickets/:ticket/messages",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "tickets",
+        ":ticket",
+        "messages"
+       ],
+       "variable": [
+        {
+         "key": "ticket",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST tickets/{ticket}/messages",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "رد جديد",
+      "url": {
+       "raw": "{{url}}/tickets/:ticket/messages",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "tickets",
+        ":ticket",
+        "messages"
+       ],
+       "variable": [
+        {
+         "key": "ticket",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"body\": \"We are sorry. We will call you today.\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET files/attachments/{attachment}",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "تنزيل ملف مرفق",
+      "url": {
+       "raw": "{{url}}/files/attachments/:attachment",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "files",
+        "attachments",
+        ":attachment"
+       ],
+       "variable": [
+        {
+         "key": "attachment",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Driver profile",
+   "item": [
+    {
+     "name": "POST driver",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "إنشاء ملف سائق",
+      "url": {
+       "raw": "{{url}}/driver",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"national_id\": \"29805120101234\",\n  \"bio\": \"Two years with accessible vans\",\n  \"languages\": [\n    \"arabic\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET driver",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "ملف السائق والمستندات الناقصة",
+      "url": {
+       "raw": "{{url}}/driver",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "PATCH driver",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "description": "تعديل",
+      "url": {
+       "raw": "{{url}}/driver",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"bio\": \"Three years\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST driver/submit",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "إرسال الطلب للمراجعة",
+      "url": {
+       "raw": "{{url}}/driver/submit",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "submit"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST driver/training/finish",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "إنهاء التدريب",
+      "url": {
+       "raw": "{{url}}/driver/training/finish",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "training",
+        "finish"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "GET driver/settings",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "إعدادات السائق",
+      "url": {
+       "raw": "{{url}}/driver/settings",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "settings"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "PATCH driver/settings",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "description": "تعديلها",
+      "url": {
+       "raw": "{{url}}/driver/settings",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "settings"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"max_pickup_km\": 8,\n  \"auto_accept\": false,\n  \"daily_goal\": 600,\n  \"map_app\": \"phone\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET driver/hours",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "مواعيد الشغل",
+      "url": {
+       "raw": "{{url}}/driver/hours",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "hours"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "PUT driver/hours",
+     "request": {
+      "method": "PUT",
+      "header": [],
+      "description": "تعديلها",
+      "url": {
+       "raw": "{{url}}/driver/hours",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "hours"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"days\": [\n    {\n      \"weekday\": 0,\n      \"is_working\": true,\n      \"starts_at\": \"06:00\",\n      \"ends_at\": \"14:00\"\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PUT driver/areas",
+     "request": {
+      "method": "PUT",
+      "header": [],
+      "description": "المناطق المفضلة",
+      "url": {
+       "raw": "{{url}}/driver/areas",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "areas"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"area_ids\": [\n    1\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET driver/demand",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "المناطق الزحمة",
+      "url": {
+       "raw": "{{url}}/driver/demand",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "demand"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "GET driver/vehicles",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "العربيات",
+      "url": {
+       "raw": "{{url}}/driver/vehicles",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "vehicles"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST driver/vehicles",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "إضافة عربية",
+      "url": {
+       "raw": "{{url}}/driver/vehicles",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "vehicles"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"type\": \"accessible_van\",\n  \"make_model\": \"Toyota Hiace\",\n  \"model_year\": 2024,\n  \"color\": \"White\",\n  \"plate_number\": \"ABC 1234\",\n  \"wheelchair_places\": 1,\n  \"accepts_folding_wheelchair\": true,\n  \"wheelchair_entry\": \"rear\",\n  \"ramp_width_cm\": 80,\n  \"ramp_max_weight_kg\": 250,\n  \"features\": [\n    \"ramp\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PATCH driver/vehicles/{vehicle}",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "description": "تعديل. اللوحة والتجهيزات بترجع للمراجعة",
+      "url": {
+       "raw": "{{url}}/driver/vehicles/:vehicle",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "vehicles",
+        ":vehicle"
+       ],
+       "variable": [
+        {
+         "key": "vehicle",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"plate_number\": \"XYZ 999\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PUT driver/vehicles/{vehicle}/active",
+     "request": {
+      "method": "PUT",
+      "header": [],
+      "description": "العربية المستخدمة",
+      "url": {
+       "raw": "{{url}}/driver/vehicles/:vehicle/active",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "vehicles",
+        ":vehicle",
+        "active"
+       ],
+       "variable": [
+        {
+         "key": "vehicle",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "PATCH driver/vehicles/{vehicle}/features/{feature}",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "description": "قفل أو فتح تجهيز، زي المنحدر",
+      "url": {
+       "raw": "{{url}}/driver/vehicles/:vehicle/features/:feature",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "vehicles",
+        ":vehicle",
+        "features",
+        ":feature"
+       ],
+       "variable": [
+        {
+         "key": "vehicle",
+         "value": "1"
+        },
+        {
+         "key": "feature",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"is_enabled\": false\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST driver/vehicles/{vehicle}/photos",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "صورة للعربية",
+      "url": {
+       "raw": "{{url}}/driver/vehicles/:vehicle/photos",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "vehicles",
+        ":vehicle",
+        "photos"
+       ],
+       "variable": [
+        {
+         "key": "vehicle",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "position",
+         "type": "text",
+         "value": "front"
+        },
+        {
+         "key": "photo",
+         "type": "file",
+         "src": []
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET driver/vehicles/{vehicle}/services",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "الصيانة",
+      "url": {
+       "raw": "{{url}}/driver/vehicles/:vehicle/services",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "vehicles",
+        ":vehicle",
+        "services"
+       ],
+       "variable": [
+        {
+         "key": "vehicle",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST driver/vehicles/{vehicle}/services",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "إضافة صيانة",
+      "url": {
+       "raw": "{{url}}/driver/vehicles/:vehicle/services",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "vehicles",
+        ":vehicle",
+        "services"
+       ],
+       "variable": [
+        {
+         "key": "vehicle",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"kind\": \"oil_change\",\n  \"due_at_km\": 49000\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PATCH driver/vehicles/{vehicle}/services/{service}",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "description": "تعديل",
+      "url": {
+       "raw": "{{url}}/driver/vehicles/:vehicle/services/:service",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "vehicles",
+        ":vehicle",
+        "services",
+        ":service"
+       ],
+       "variable": [
+        {
+         "key": "vehicle",
+         "value": "1"
+        },
+        {
+         "key": "service",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"done_on\": \"2026-12-24\",\n  \"done_at_km\": 48900\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "DELETE driver/vehicles/{vehicle}/services/{service}",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "description": "حذف",
+      "url": {
+       "raw": "{{url}}/driver/vehicles/:vehicle/services/:service",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "vehicles",
+        ":vehicle",
+        "services",
+        ":service"
+       ],
+       "variable": [
+        {
+         "key": "vehicle",
+         "value": "1"
+        },
+        {
+         "key": "service",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET driver/documents",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "المستندات",
+      "url": {
+       "raw": "{{url}}/driver/documents",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "documents"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST driver/documents",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "رفع مستند",
+      "url": {
+       "raw": "{{url}}/driver/documents",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "documents"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "type",
+         "type": "text",
+         "value": "vehicle_registration"
+        },
+        {
+         "key": "vehicle_id",
+         "type": "text",
+         "value": "1"
+        },
+        {
+         "key": "expires_on",
+         "type": "text",
+         "value": "2027-12-24"
+        },
+        {
+         "key": "front",
+         "type": "file",
+         "src": []
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET files/documents/{document}/{side}",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "تنزيل مستند",
+      "url": {
+       "raw": "{{url}}/files/documents/:document/:side",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "files",
+        "documents",
+        ":document",
+        ":side"
+       ],
+       "variable": [
+        {
+         "key": "document",
+         "value": "1"
+        },
+        {
+         "key": "side",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET files/vehicle-photos/{photo}",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "تنزيل صورة عربية",
+      "url": {
+       "raw": "{{url}}/files/vehicle-photos/:photo",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "files",
+        "vehicle-photos",
+        ":photo"
+       ],
+       "variable": [
+        {
+         "key": "photo",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Driver trips",
+   "item": [
+    {
+     "name": "PUT driver/online",
+     "request": {
+      "method": "PUT",
+      "header": [],
+      "description": "أونلاين أو أوفلاين",
+      "url": {
+       "raw": "{{url}}/driver/online",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "online"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"online\": true,\n  \"latitude\": 30.05,\n  \"longitude\": 31.33\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST driver/location",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "المكان. ابعته كل 4 ثواني، والرد فيه الطلب الجديد لو موجود",
+      "url": {
+       "raw": "{{url}}/driver/location",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "location"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"latitude\": 30.058,\n  \"longitude\": 31.332,\n  \"speed_kmh\": 30,\n  \"eta_minutes\": 2\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET driver/offer",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "الطلب الحالي",
+      "url": {
+       "raw": "{{url}}/driver/offer",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "offer"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST driver/offers/{offer}/accept",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "قبول",
+      "url": {
+       "raw": "{{url}}/driver/offers/:offer/accept",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "offers",
+        ":offer",
+        "accept"
+       ],
+       "variable": [
+        {
+         "key": "offer",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST driver/offers/{offer}/decline",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "رفض",
+      "url": {
+       "raw": "{{url}}/driver/offers/:offer/decline",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "offers",
+        ":offer",
+        "decline"
+       ],
+       "variable": [
+        {
+         "key": "offer",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"reason\": \"too_far\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET driver/trips",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "رحلات السائق. الفلتر: `completed` أو `cancelled` أو `booked`",
+      "url": {
+       "raw": "{{url}}/driver/trips?filter=completed",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "trips"
+       ],
+       "query": [
+        {
+         "key": "filter",
+         "value": "completed"
+        }
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "GET driver/trips/current",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "الرحلة الحالية",
+      "url": {
+       "raw": "{{url}}/driver/trips/current",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "trips",
+        "current"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST driver/trips/{trip}/arrive",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "1) وصلت",
+      "url": {
+       "raw": "{{url}}/driver/trips/:trip/arrive",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "trips",
+        ":trip",
+        "arrive"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST driver/trips/{trip}/board",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "2) بدأ الركوب",
+      "url": {
+       "raw": "{{url}}/driver/trips/:trip/board",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "trips",
+        ":trip",
+        "board"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST driver/trips/{trip}/checks",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "3) خطوات الأمان. لازم `help_offered` و`seat_belt`",
+      "url": {
+       "raw": "{{url}}/driver/trips/:trip/checks",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "trips",
+        ":trip",
+        "checks"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"step\": \"wheelchair_secured\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST driver/trips/{trip}/start",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "4) بداية الرحلة",
+      "url": {
+       "raw": "{{url}}/driver/trips/:trip/start",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "trips",
+        ":trip",
+        "start"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST driver/trips/{trip}/complete",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "5) نهاية الرحلة والحساب",
+      "url": {
+       "raw": "{{url}}/driver/trips/:trip/complete",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "trips",
+        ":trip",
+        "complete"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST driver/trips/{trip}/cash-received",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "6) استلمت الكاش",
+      "url": {
+       "raw": "{{url}}/driver/trips/:trip/cash-received",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "trips",
+        ":trip",
+        "cash-received"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST driver/trips/{trip}/cancel",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "إلغاء. السبب `no_show` بعد وقت الانتظار",
+      "url": {
+       "raw": "{{url}}/driver/trips/:trip/cancel",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "trips",
+        ":trip",
+        "cancel"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"reason\": \"ramp\",\n  \"note\": \"Stuck\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET driver/booked",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "رحلات محجوزة متاحة",
+      "url": {
+       "raw": "{{url}}/driver/booked",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "booked"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST driver/booked/{trip}/claim",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "أخد رحلة محجوزة",
+      "url": {
+       "raw": "{{url}}/driver/booked/:trip/claim",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "booked",
+        ":trip",
+        "claim"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST driver/booked/{trip}/release",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "إرجاعها",
+      "url": {
+       "raw": "{{url}}/driver/booked/:trip/release",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "booked",
+        ":trip",
+        "release"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "PUT driver/booked/{trip}/reminder",
+     "request": {
+      "method": "PUT",
+      "header": [],
+      "description": "تذكير",
+      "url": {
+       "raw": "{{url}}/driver/booked/:trip/reminder",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "booked",
+        ":trip",
+        "reminder"
+       ],
+       "variable": [
+        {
+         "key": "trip",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"minutes_before\": 60\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Driver money",
+   "item": [
+    {
+     "name": "GET driver/earnings",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "الأرباح. `period`: `day` أو `week` أو `month`",
+      "url": {
+       "raw": "{{url}}/driver/earnings?period=day",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "earnings"
+       ],
+       "query": [
+        {
+         "key": "period",
+         "value": "day"
+        }
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "GET driver/wallet",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "الرصيد والحركات",
+      "url": {
+       "raw": "{{url}}/driver/wallet",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "wallet"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "GET driver/payout-accounts",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "حسابات التحويل",
+      "url": {
+       "raw": "{{url}}/driver/payout-accounts",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "payout-accounts"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST driver/payout-accounts",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "إضافة حساب بنك أو محفظة",
+      "url": {
+       "raw": "{{url}}/driver/payout-accounts",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "payout-accounts"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"type\": \"bank\",\n  \"bank_id\": 1,\n  \"account_name\": \"Khaled Hassan\",\n  \"account_number\": \"EG38 0019 0005 0000 0000 2631 8000 2\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PUT driver/payout-accounts/{account}/main",
+     "request": {
+      "method": "PUT",
+      "header": [],
+      "description": "الأساسي",
+      "url": {
+       "raw": "{{url}}/driver/payout-accounts/:account/main",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "payout-accounts",
+        ":account",
+        "main"
+       ],
+       "variable": [
+        {
+         "key": "account",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "DELETE driver/payout-accounts/{account}",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "description": "حذف",
+      "url": {
+       "raw": "{{url}}/driver/payout-accounts/:account",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "payout-accounts",
+        ":account"
+       ],
+       "variable": [
+        {
+         "key": "account",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET driver/payouts",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "التحويلات",
+      "url": {
+       "raw": "{{url}}/driver/payouts",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "payouts"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST driver/payouts",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "سحب رصيد",
+      "url": {
+       "raw": "{{url}}/driver/payouts",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "payouts"
+       ],
+       "variable": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"amount\": 300\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET driver/ratings",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "التقييمات",
+      "url": {
+       "raw": "{{url}}/driver/ratings",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "ratings"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST driver/ratings/{rating}/reply",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "الرد على تقييم",
+      "url": {
+       "raw": "{{url}}/driver/ratings/:rating/reply",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "driver",
+        "ratings",
+        ":rating",
+        "reply"
+       ],
+       "variable": [
+        {
+         "key": "rating",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"reply\": \"Sorry, the road was closed.\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Staff",
+   "item": [
+    {
+     "name": "GET staff/summary",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "أرقام سريعة",
+      "url": {
+       "raw": "{{url}}/staff/summary",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "summary"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "GET staff/drivers",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "السائقين",
+      "url": {
+       "raw": "{{url}}/staff/drivers?status=pending",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "drivers"
+       ],
+       "query": [
+        {
+         "key": "status",
+         "value": "pending"
+        }
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "GET staff/drivers/{driver}",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "ملف سائق كامل",
+      "url": {
+       "raw": "{{url}}/staff/drivers/:driver",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "drivers",
+        ":driver"
+       ],
+       "variable": [
+        {
+         "key": "driver",
+         "value": "1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST staff/drivers/{driver}/status",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "اعتماد أو رفض أو إيقاف",
+      "url": {
+       "raw": "{{url}}/staff/drivers/:driver/status",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "drivers",
+        ":driver",
+        "status"
+       ],
+       "variable": [
+        {
+         "key": "driver",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"on_hold\",\n  \"reason\": \"Safety check\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET staff/documents",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "مستندات مستنية",
+      "url": {
+       "raw": "{{url}}/staff/documents",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "documents"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST staff/documents/{document}/review",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "مراجعة مستند",
+      "url": {
+       "raw": "{{url}}/staff/documents/:document/review",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "documents",
+        ":document",
+        "review"
+       ],
+       "variable": [
+        {
+         "key": "document",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"rejected\",\n  \"reason\": \"The photo is blurry\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST staff/vehicles/{vehicle}/review",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "مراجعة عربية وتجهيزاتها",
+      "url": {
+       "raw": "{{url}}/staff/vehicles/:vehicle/review",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "vehicles",
+        ":vehicle",
+        "review"
+       ],
+       "variable": [
+        {
+         "key": "vehicle",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"approved\",\n  \"features\": [\n    {\n      \"key\": \"ramp\",\n      \"status\": \"approved\",\n      \"approved_until\": \"2027-12-24\"\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST staff/payout-accounts/{account}/review",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "تأكيد حساب تحويل",
+      "url": {
+       "raw": "{{url}}/staff/payout-accounts/:account/review",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "payout-accounts",
+        ":account",
+        "review"
+       ],
+       "variable": [
+        {
+         "key": "account",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"approved\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET staff/sos",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "بلاغات SOS",
+      "url": {
+       "raw": "{{url}}/staff/sos?status=open",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "sos"
+       ],
+       "query": [
+        {
+         "key": "status",
+         "value": "open"
+        }
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST staff/sos/{alert}/status",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "متابعتها",
+      "url": {
+       "raw": "{{url}}/staff/sos/:alert/status",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "sos",
+        ":alert",
+        "status"
+       ],
+       "variable": [
+        {
+         "key": "alert",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"resolved\",\n  \"note\": \"She is home\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET staff/tickets",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "البلاغات",
+      "url": {
+       "raw": "{{url}}/staff/tickets",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "tickets"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "PATCH staff/tickets/{ticket}",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "description": "تعديل الحالة أو المسؤول",
+      "url": {
+       "raw": "{{url}}/staff/tickets/:ticket",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "tickets",
+        ":ticket"
+       ],
+       "variable": [
+        {
+         "key": "ticket",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"in_review\",\n  \"assigned_to\": 4\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET staff/payouts",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "التحويلات",
+      "url": {
+       "raw": "{{url}}/staff/payouts?status=requested",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "payouts"
+       ],
+       "query": [
+        {
+         "key": "status",
+         "value": "requested"
+        }
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "POST staff/payouts/{payout}/status",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "تحديث تحويل",
+      "url": {
+       "raw": "{{url}}/staff/payouts/:payout/status",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "payouts",
+        ":payout",
+        "status"
+       ],
+       "variable": [
+        {
+         "key": "payout",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"received\",\n  \"bank_reference\": \"BM-1\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST staff/payments/{payment}/refund",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "رد فلوس لراكب",
+      "url": {
+       "raw": "{{url}}/staff/payments/:payment/refund",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "payments",
+        ":payment",
+        "refund"
+       ],
+       "variable": [
+        {
+         "key": "payment",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"amount\": 20,\n  \"reason\": \"Late arrival\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST staff/users/{user}/status",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "description": "إيقاف أو إرجاع حساب",
+      "url": {
+       "raw": "{{url}}/staff/users/:user/status",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "users",
+        ":user",
+        "status"
+       ],
+       "variable": [
+        {
+         "key": "user",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"suspended\",\n  \"reason\": \"Dangerous driving\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET staff/settings",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "description": "إعدادات النظام",
+      "url": {
+       "raw": "{{url}}/staff/settings",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "settings"
+       ],
+       "variable": []
+      }
+     }
+    },
+    {
+     "name": "PUT staff/settings/{setting}",
+     "request": {
+      "method": "PUT",
+      "header": [],
+      "description": "تعديل إعداد",
+      "url": {
+       "raw": "{{url}}/staff/settings/:setting",
+       "host": [
+        "{{url}}"
+       ],
+       "path": [
+        "staff",
+        "settings",
+        ":setting"
+       ],
+       "variable": [
+        {
+         "key": "setting",
+         "value": "1"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"value\": 12\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

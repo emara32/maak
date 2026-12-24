@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../l10n/tr.dart';
 import '../routing/routes.dart';
+import '../settings/access.dart';
+import '../settings/app_settings.dart';
+import '../settings/voice.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'app_icon.dart';
@@ -350,12 +354,16 @@ class AppTabBar extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 4),
-              TrText(
-                label,
-                maxLines: 1,
-                style: on
-                    ? AppText.semi(12, color: AppColors.tealInk)
-                    : AppText.medium(12, color: AppColors.textSoft),
+              // Large text shrinks to the tab instead of being cut.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: TrText(
+                  label,
+                  maxLines: 1,
+                  style: on
+                      ? AppText.semi(12, color: AppColors.tealInk)
+                      : AppText.medium(12, color: AppColors.textSoft),
+                ),
               ),
             ],
           ),
@@ -417,13 +425,18 @@ class OpenScreen extends StatelessWidget {
 
 /// Short message at the bottom of the screen.
 void showMessage(BuildContext context, String text) {
+  final access = AppSettings.instance.access;
+  if (access.has(Access.spokenNotifications)) Voice.speak(tr(text));
+  if (access.has(Access.visualNotifications)) _flash(context);
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppColors.deepTeal,
-        duration: const Duration(milliseconds: 3200),
+        duration: Duration(
+          milliseconds: access.has(Access.moreTime) ? 10000 : 3200,
+        ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         content: Row(
           children: [
@@ -446,4 +459,32 @@ void showMessage(BuildContext context, String text) {
         ),
       ),
     );
+}
+
+/// One soft gold frame around the screen, for people who do not hear alerts.
+/// It fades once and never blinks.
+void _flash(BuildContext context) {
+  final overlay = Overlay.maybeOf(context);
+  if (overlay == null) return;
+  HapticFeedback.mediumImpact();
+  late final OverlayEntry entry;
+  entry = OverlayEntry(
+    builder: (context) => IgnorePointer(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 1, end: 0),
+        duration: const Duration(milliseconds: 1800),
+        onEnd: entry.remove,
+        builder: (context, strength, _) => DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: AppColors.gold.withAlpha((255 * strength).round()),
+              width: 12,
+            ),
+          ),
+          child: const SizedBox.expand(),
+        ),
+      ),
+    ),
+  );
+  overlay.insert(entry);
 }

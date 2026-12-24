@@ -549,6 +549,7 @@ class DriverVehicleEditScreen extends StatelessWidget {
             SizedBox(height: 16),
             Columns(
               gap: 12,
+              even: false,
               children: [
                 DriverField('Year', value: '2024', icon: AppIcons.calendar),
                 DriverField('Color', value: 'White', icon: AppIcons.palette),

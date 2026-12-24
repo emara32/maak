@@ -75,17 +75,13 @@ class HomeScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    TrText(
+                    _oneLine(
                       'Good Morning, Ahmed',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.bold(23, color: AppColors.onDark),
+                      AppText.bold(23, color: AppColors.onDark),
                     ),
-                    TrText(
+                    _oneLine(
                       'Where would you like to go today?',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.regular(14, color: AppColors.onBand),
+                      AppText.regular(14, color: AppColors.onBand),
                     ),
                   ],
                 ),
@@ -99,59 +95,83 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
+  /// Shrinks to one line on narrow phones and with large text.
+  Widget _oneLine(String text, TextStyle style) => FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: TrText(text, maxLines: 1, style: style),
+      );
+
   Widget _body(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _whereTo(context),
-        const SectionTitle('Quick Actions'),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _action(context, 'quick_ride', 'Book a Ride', Routes.search),
-              const SizedBox(width: 10),
-              _action(
-                context,
-                'quick_places',
-                'Saved Places',
-                Routes.savedPlaces,
-              ),
-              const SizedBox(width: 10),
-              _action(
-                context,
-                'quick_access',
-                'Accessibility Preferences',
-                Routes.accessProfile,
-              ),
-            ],
+        if (AppSettings.instance.access.has(Access.simple)) ...[
+          const SizedBox(height: 16),
+          AppButton('Book a Ride', onTap: () => go(context, Routes.search)),
+          const SizedBox(height: 12),
+          AppButton(
+            'Saved Places',
+            kind: ButtonKind.outlined,
+            onTap: () => go(context, Routes.savedPlaces),
           ),
-        ),
-        const SizedBox(height: 12),
-        _profileBanner(context),
-        SectionTitle(
-          'Recent Destinations',
-          trailing: TextLink(
-            'See all',
-            size: 13,
-            onTap: () => goToTab(context, Routes.trips),
-          ),
-        ),
-        for (final (name, area) in const [
-          ('Cairo University', 'Giza'),
-          ('City Stars Mall', 'Nasr City, Cairo'),
-        ]) ...[
-          NavCard(
-            icon: AppIcons.pin,
-            tone: Tone.turquoise,
-            title: name,
-            subtitle: area,
-            onTap: () => go(context, Routes.rideSelect),
-          ),
-          const SizedBox(height: 8),
-        ],
+        ] else
+          ..._more(context),
       ],
     );
+  }
+
+  /// Hidden while simplified navigation is on.
+  List<Widget> _more(BuildContext context) {
+    return [
+      const SectionTitle('Quick Actions'),
+      IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _action(context, 'quick_ride', 'Book a Ride', Routes.search),
+            const SizedBox(width: 10),
+            _action(
+              context,
+              'quick_places',
+              'Saved Places',
+              Routes.savedPlaces,
+            ),
+            const SizedBox(width: 10),
+            _action(
+              context,
+              'quick_access',
+              'Accessibility Preferences',
+              Routes.accessProfile,
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 12),
+      _profileBanner(context),
+      SectionTitle(
+        'Recent Destinations',
+        trailing: TextLink(
+          'See all',
+          size: 13,
+          onTap: () => goToTab(context, Routes.trips),
+        ),
+      ),
+      for (final (name, area) in const [
+        ('Cairo University', 'Giza'),
+        ('City Stars Mall', 'Nasr City, Cairo'),
+      ]) ...[
+        NavCard(
+          icon: AppIcons.pin,
+          tone: Tone.turquoise,
+          title: name,
+          subtitle: area,
+          onTap: () => go(context, Routes.rideSelect),
+        ),
+        const SizedBox(height: 8),
+      ],
+    ];
   }
 
   Widget _whereTo(BuildContext context) {

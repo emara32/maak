@@ -376,6 +376,9 @@ class _HomeMap extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           DriverMap(
+            scene: state == HomeState.online
+                ? MapScene.requests
+                : MapScene.near,
             label: state == HomeState.online
                 ? 'Map with your location and 3 nearby requests'
                 : 'Map with your location',
@@ -483,6 +486,7 @@ class DriverDemandScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return DriverMapPage(
       map: const DriverMap(
+        scene: MapScene.demand,
         label: 'Map of busy areas',
         busy: [(230, 150, 78, 0.38), (110, 330, 56, 0.22)],
         marks: [

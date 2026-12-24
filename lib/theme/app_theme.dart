@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../settings/access.dart';
 import '../settings/app_settings.dart';
 import 'app_colors.dart';
 
@@ -78,6 +79,14 @@ abstract final class AppTheme {
     final brightness = AppColor.dark ? Brightness.dark : Brightness.light;
     return ThemeData(
       useMaterial3: true,
+      pageTransitionsTheme: AppSettings.instance.access.has(Access.reduceMotion)
+          ? PageTransitionsTheme(
+              builders: {
+                for (final platform in TargetPlatform.values)
+                  platform: const _NoTransition(),
+              },
+            )
+          : null,
       fontFamily: AppText.family,
       fontFamilyFallback: AppText.fallback,
       scaffoldBackgroundColor: AppColors.cream,
@@ -100,4 +109,19 @@ abstract final class AppTheme {
       ),
     );
   }
+}
+
+/// Screens change at once when animations are off.
+class _NoTransition extends PageTransitionsBuilder {
+  const _NoTransition();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) =>
+      child;
 }

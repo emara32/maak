@@ -15,6 +15,11 @@ class _TrackingScreenState extends State<TrackingScreen> {
 
   void _setZoom(double value) => setState(() => _zoom = value.clamp(1.0, 1.75));
 
+  void _zoomBy(int step) {
+    MapRemote.instance.zoom(step.toDouble());
+    _setZoom(_zoom + 0.25 * step);
+  }
+
   @override
   Widget build(BuildContext context) {
     return MapPage(
@@ -63,8 +68,8 @@ class _TrackingScreenState extends State<TrackingScreen> {
               ),
               const SizedBox(height: 10),
               ZoomControls(
-                onIn: () => _setZoom(_zoom + 0.25),
-                onOut: () => _setZoom(_zoom - 0.25),
+                onIn: () => _zoomBy(1),
+                onOut: () => _zoomBy(-1),
               ),
             ],
           ),
@@ -78,7 +83,10 @@ class _TrackingScreenState extends State<TrackingScreen> {
             size: 52,
             shadow: true,
             color: AppColors.turquoiseText,
-            onTap: () => _setZoom(1),
+            onTap: () {
+              MapRemote.instance.recenter();
+              _setZoom(1);
+            },
           ),
         ),
       ],

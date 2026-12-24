@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/tr.dart';
+import '../maps/places.dart';
 import '../routing/routes.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -10,6 +11,7 @@ import 'app_icons.dart';
 import 'app_screen.dart';
 import 'buttons.dart';
 import 'cards.dart';
+import 'live_map.dart';
 import 'tr_text.dart';
 
 /// Shown until the app is connected to a phone or calling service.
@@ -111,7 +113,18 @@ class MapPage extends StatelessWidget {
                   ),
                   child: bar,
                 ),
-                Expanded(child: Stack(children: controls)),
+                Expanded(
+                  child: Stack(
+                    children: [
+                      const PositionedDirectional(
+                        bottom: 2,
+                        start: 6,
+                        child: MapCredit(),
+                      ),
+                      ...controls,
+                    ],
+                  ),
+                ),
                 ConstrainedBox(
                   constraints: BoxConstraints(maxHeight: size.height * 0.62),
                   child: sheet,
@@ -200,10 +213,21 @@ class MapBackground extends StatelessWidget {
   final String name;
   final double aspectRatio;
   final String label;
+
+  /// Size of the drawn map. The live map is zoomed with [MapRemote].
   final double scale;
 
   @override
   Widget build(BuildContext context) {
+    final scene = MapScene.byName[name];
+    if (LiveMap.enabled && scene != null) {
+      return LiveMap(
+        scene,
+        label: label,
+        routeColor: AppColors.emerald,
+        page: true,
+      );
+    }
     return ClipRect(
       child: ColoredBox(
         color: AppColors.mapLand,
@@ -251,6 +275,7 @@ class MapPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scene = MapScene.byName[name];
     return Container(
       height: height,
       decoration: BoxDecoration(
@@ -261,7 +286,10 @@ class MapPreview extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Art(name, fit: BoxFit.cover, label: label),
+          if (LiveMap.enabled && scene != null)
+            LiveMap(scene, label: label, routeColor: AppColors.emerald)
+          else
+            Art(name, fit: BoxFit.cover, label: label),
           if (badge != null)
             PositionedDirectional(top: 10, start: 10, child: badge!),
         ],

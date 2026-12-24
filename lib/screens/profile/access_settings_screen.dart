@@ -11,33 +11,35 @@ class AccessSettingsScreen extends StatefulWidget {
 }
 
 class _AccessSettingsScreenState extends State<AccessSettingsScreen> {
-  static const _sizes = [
-    ('Small', 13.0),
-    ('Default', 15.0),
-    ('Large', 18.0),
-    ('Extra Large', 21.0),
-  ];
+  static const _sizes = ['Small', 'Default', 'Large', 'Extra Large'];
 
-  int _size = 2;
-  int _speed = 1;
-  final Set<String> _on = {
-    'Screen Reader Support',
-    'Larger Touch Targets',
-    'Extended Interaction Time',
-    'Voice Guidance',
-    'Written Communication',
-    'Visual Notifications',
-  };
+  // Applied together by Save, so the page does not jump while choosing.
+  final _saved = AppSettings.instance.access;
+  late int _size = _saved.textSize;
+  late int _speed = _saved.voiceSpeed;
+  late final Set<String> _on = {..._saved.on};
 
-  SwitchRow _row(AppIconData icon, String title, String subtitle, Tone tone) {
+  void _save() {
+    final access = Access(textSize: _size, voiceSpeed: _speed, on: _on);
+    goBack(context);
+    AppSettings.instance.setAccess(access);
+  }
+
+  SwitchRow _row(
+    String choice,
+    AppIconData icon,
+    String title,
+    String subtitle,
+    Tone tone,
+  ) {
     return SwitchRow(
       icon,
       title,
       subtitle: subtitle,
       tone: tone,
-      on: _on.contains(title),
+      on: _on.contains(choice),
       onTap: () => setState(() {
-        if (!_on.remove(title)) _on.add(title);
+        if (!_on.remove(choice)) _on.add(choice);
       }),
     );
   }
@@ -60,18 +62,21 @@ class _AccessSettingsScreenState extends State<AccessSettingsScreen> {
           children: [
             _textSize(),
             _row(
+              Access.highContrast,
               AppIcons.contrast,
               'High Contrast Mode',
               'Stronger colors and outlines for easier reading.',
               Tone.neutral,
             ),
             _row(
+              Access.screenReader,
               AppIcons.speaker,
               'Screen Reader Support',
               'Optimized labels for TalkBack and VoiceOver.',
               Tone.turquoise,
             ),
             _row(
+              Access.reduceMotion,
               AppIcons.pulse,
               'Reduce Animations',
               'Minimize motion and moving effects.',
@@ -85,18 +90,21 @@ class _AccessSettingsScreenState extends State<AccessSettingsScreen> {
         RowGroup(
           children: [
             _row(
+              Access.largeTargets,
               AppIcons.touch,
               'Larger Touch Targets',
               'Bigger buttons and spacing for easier tapping.',
               Tone.emerald,
             ),
             _row(
+              Access.simple,
               AppIcons.gridView,
               'Simplified Navigation',
               'Show only the most important options.',
               Tone.emerald,
             ),
             _row(
+              Access.moreTime,
               AppIcons.timer,
               'Extended Interaction Time',
               'More time before messages and prompts close.',
@@ -110,12 +118,14 @@ class _AccessSettingsScreenState extends State<AccessSettingsScreen> {
         RowGroup(
           children: [
             _row(
+              Access.voiceGuidance,
               AppIcons.volume,
               'Voice Guidance',
               'Hear directions and ride updates read aloud.',
               Tone.emerald,
             ),
             _row(
+              Access.spokenNotifications,
               AppIcons.bell,
               'Spoken Notifications',
               'Notifications are read out when they arrive.',
@@ -130,12 +140,14 @@ class _AccessSettingsScreenState extends State<AccessSettingsScreen> {
         RowGroup(
           children: [
             _row(
+              Access.writtenCommunication,
               AppIcons.message,
               'Written Communication',
               'Drivers message you in text instead of calling.',
               Tone.turquoise,
             ),
             _row(
+              Access.visualNotifications,
               AppIcons.eye,
               'Visual Notifications',
               'Flash and on-screen alerts in place of sounds.',
@@ -151,7 +163,7 @@ class _AccessSettingsScreenState extends State<AccessSettingsScreen> {
           ],
         ),
         gap,
-        AppButton('Save Settings', onTap: () => goBack(context)),
+        AppButton('Save Settings', onTap: _save),
       ],
     );
   }
@@ -180,7 +192,7 @@ class _AccessSettingsScreenState extends State<AccessSettingsScreen> {
   }
 
   Widget _textSize() {
-    final (name, points) = _sizes[_size];
+    final name = _sizes[_size];
     return Padding(
       padding: const EdgeInsets.all(12),
       child: Column(
@@ -219,7 +231,7 @@ class _AccessSettingsScreenState extends State<AccessSettingsScreen> {
                     max: 3,
                     divisions: 3,
                     semanticFormatterCallback: (value) =>
-                        trf('Text size: {0}', [_sizes[value.round()].$1]),
+                        trf('Text size: {0}', [_sizes[value.round()]]),
                     onChanged: (value) =>
                         setState(() => _size = value.round()),
                   ),
@@ -236,7 +248,10 @@ class _AccessSettingsScreenState extends State<AccessSettingsScreen> {
             ),
             child: TrText(
               'Your driver is arriving in 3 minutes.',
-              style: AppText.medium(points),
+              style: AppText.medium(
+                // Shows the new size before it is saved.
+                15 * Access.textScales[_size] / _saved.textScale,
+              ),
             ),
           ),
         ],

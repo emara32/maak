@@ -410,34 +410,37 @@ class Columns extends StatelessWidget {
     required this.children,
     this.count = 2,
     this.gap = 10,
+    this.even = true,
   });
 
   final List<Widget> children;
   final int count;
   final double gap;
 
+  /// Gives the cells of a row the same height. Turn it off for text fields,
+  /// which do not know their exact height in advance.
+  final bool even;
+
   @override
   Widget build(BuildContext context) {
     final rows = <Widget>[];
     for (var i = 0; i < children.length; i += count) {
       if (i > 0) rows.add(SizedBox(height: gap));
-      rows.add(
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (var j = 0; j < count; j++) ...[
-                if (j > 0) SizedBox(width: gap),
-                Expanded(
-                  child: i + j < children.length
-                      ? children[i + j]
-                      : const SizedBox.shrink(),
-                ),
-              ],
-            ],
-          ),
-        ),
+      final row = Row(
+        crossAxisAlignment:
+            even ? CrossAxisAlignment.stretch : CrossAxisAlignment.start,
+        children: [
+          for (var j = 0; j < count; j++) ...[
+            if (j > 0) SizedBox(width: gap),
+            Expanded(
+              child: i + j < children.length
+                  ? children[i + j]
+                  : const SizedBox.shrink(),
+            ),
+          ],
+        ],
       );
+      rows.add(even ? IntrinsicHeight(child: row) : row);
     }
     return Column(
       mainAxisSize: MainAxisSize.min,

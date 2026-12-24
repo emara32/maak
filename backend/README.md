@@ -1,67 +1,89 @@
-# قاعدة بيانات معاك (Laravel)
+# MA'AK Backend (Laravel 12)
 
-جاهزة تتحط في مشروع Laravel 12 جديد. متجربة على Laravel 12.78 وPHP 8.3 وMySQL 8.0.
+الـ API وقاعدة البيانات بتوع تطبيق معاك: الراكب، والمرافق، والسائق، والموظفين. 154 endpoint.
 
-## اللي في الفولدر
+- **دليل الـ API بالأمثلة:** [`docs/API.md`](docs/API.md)
+- **ملف Postman:** [`docs/maak.postman_collection.json`](docs/maak.postman_collection.json)
+- **قاعدة البيانات:** [`maak_database_guide.html`](maak_database_guide.html) و[`maak_erd.pdf`](maak_erd.pdf)
+
+- **لوحة الموظفين:** `http://localhost:8000/staff/index.html`
+
+## التشغيل السريع على ويندوز
+
+نزّل [Laragon](https://laragon.org/download)، وشغّل `start_backend.bat` من الـ Terminal بتاعه. بيجهّز كل حاجة أول مرة بقاعدة SQLite من غير MySQL، ويفتح لوحة الموظفين.
+
+## التشغيل خطوة بخطوة مع MySQL
+
+محتاج PHP 8.2 أو أحدث، وComposer، وMySQL 8 (Laragon أو XAMPP فيهم كل ده).
+
+1. اعمل قاعدة بيانات فاضية اسمها `maak`.
+2. جوه فولدر `backend`:
+   ```
+   composer install
+   copy .env.example .env
+   php artisan key:generate
+   php artisan storage:link
+   ```
+3. لو يوزر أو باسورد MySQL مختلف عن `root` من غير باسورد، عدّله في `.env`.
+4. اعمل الجداول والبيانات، وشغّل السيرفر:
+   ```
+   php artisan migrate --seed
+   php artisan serve
+   ```
+5. جرّب `http://localhost:8000/api/v1/catalog` في المتصفح.
+
+عشان البحث عن سائق والرحلات المحجوزة يشتغلوا لوحدهم، افتح نافذتين كمان:
+```
+php artisan schedule:work
+php artisan queue:work
+```
+
+### حسابات التجربة
+
+كلمة السر `password`: `ahmed@example.com` (راكب)، `sara@example.com` (مرافقة)، `driver@example.com` (سائق)، `admin@example.com` (موظف). دي بتتعمل بس لما `APP_ENV=local`.
+
+أكواد الموبايل والإيميل مابتتبعتش فعلاً على جهازك. هتلاقيها في `storage/logs/laravel.log`. كارت التجربة: ابعت `tok_ok`، وللكارت المرفوض `tok_declined`.
+
+### من موبايل أو محاكي
+
+- محاكي أندرويد: العنوان `http://10.0.2.2:8000/api/v1/`
+- موبايل حقيقي على نفس الواي فاي: شغّل `php artisan serve --host=0.0.0.0` واستخدم IP الكمبيوتر.
+
+## الاختبارات
+
+```
+composer test
+```
+
+## الكود
 
 | المكان | فيه إيه |
 |---|---|
-| `database/migrations` | 63 جدول للتطبيق (وجداول Laravel الأساسية بتيجي مع المشروع) |
-| `app/Models` | 56 model بالعلاقات والتشفير |
-| `app/Enums` | الحالات والأنواع، زي حالات الرحلة |
-| `database/seeders/CatalogSeeder.php` | القوائم الأساسية بالعربي والإنجليزي. لازمة للتشغيل |
-| `database/seeders/DemoSeeder.php` | ناس ورحلات وهمية للتجربة على جهازك بس |
-| `maak_database_guide.html` | دليل الجداول والعلاقات. افتحه في المتصفح |
-| `maak_erd.pdf` | مخطط الـ ERD الكامل (12 صفحة، A3) |
-| `maak_schema.sql` | نفس الجداول SQL، للعرض أو لبرامج الرسم |
+| `routes/api.php` | كل المسارات |
+| `app/Http/Controllers/Api` | الراكب والحساب، و`Driver` للسائق، و`Staff` للموظفين |
+| `app/Services/Dispatcher.php` | اختيار السائق المناسب والأقرب |
+| `app/Services/TripService.php` | خطوات الرحلة والحساب والإلغاء |
+| `app/Services/PayoutService.php` | السحب والتحويلات |
+| `app/Console/Commands` | الشغل اللي بيتعمل كل دقيقة وكل يوم |
+| `lang/ar.json` | الرسائل بالعربي |
 
-## التركيب
+## لازم يتوصل قبل الإطلاق
 
-1. اعمل مشروع جديد:
-   ```
-   composer create-project laravel/laravel:^12.0 maak-backend
-   cd maak-backend
-   ```
-2. انسخ فولدري `app` و`database` فوق اللي في المشروع، ووافق على الاستبدال. ملف `create_users_table` لازم يتستبدل.
-3. اعمل قاعدة بيانات فاضية اسمها `maak`، وعدّل `.env`:
-   ```
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=maak
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
-4. اعمل الجداول والبيانات:
-   ```
-   php artisan migrate --seed
-   ```
+كل خدمة خارجية ليها interface في `app/Contracts`. اعمل class للشركة اللي هتختارها، وبدّله في `AppServiceProvider`.
 
-لو `APP_ENV=local` هتلاقي حسابات للتجربة، كلمة السر بتاعتها كلها `password`:
-`ahmed@example.com` (راكب)، `sara@example.com` (مرافقة)، `driver@example.com` (سائق)، `admin@example.com` (موظف).
+| الخدمة | دلوقتي | المطلوب |
+|---|---|---|
+| الرسائل SMS | بتتكتب في الـ log | شركة رسائل، وتنفيذ `SmsSender`. **من غيرها رسائل الـ SOS مش هتوصل لحد** |
+| الدفع | تجريبي بـ `MAAK_FAKE_PAYMENTS` | شركة دفع، وتنفيذ `PaymentGateway` |
+| إشعارات الموبايل | بتتكتب في الـ log | Firebase، وتنفيذ `PushSender` |
+| الدخول بجوجل | الكود جاهز | حط الـ client IDs في `GOOGLE_CLIENT_IDS` |
+| المسافة والوقت | تقدير بخط مستقيم × 1.3 | خدمة خرائط بدل `RouteEstimator` |
+| الإيميل | بيتكتب في الـ log | بيانات SMTP في `.env` |
 
-على السيرفر الحقيقي شغّل القوائم بس: `php artisan db:seed --class=CatalogSeeder --force`
-
-## قواعد مهمة وانت بتعمل الباك إند
-
-- **الحساب واحد:** الشخص راكب لو له صف في `passenger_profiles`، وسائق لو له صف في `drivers`، وممكن الاتنين.
-- **حالة الرحلة:** غيّرها بـ `$trip->moveTo(TripStatus::Arrived, $user)`. بتمنع الانتقال الغلط وبتسجّل في `trip_events`.
-- **قبول الرحلة:** اقفل صف الرحلة (`lockForUpdate`) وراجع إنها لسه `searching` قبل ما تحط `driver_id`، عشان سائقين اتنين مايقبلوش نفس الرحلة.
-- **المحفظة:** غيّر الرصيد بـ `$wallet->add(...)` بس. حركات المحفظة مابتتعدلش ومابتتمسحش، والغلط يتصلح بحركة `correction`.
-- **الكاش:** السائق بياخد الفلوس في إيده، فالمحفظة بيتخصم منها نسبة الخدمة بس. الدفع بالكارت أو المحفظة بيدخل الأجرة، وبعدين تتخصم النسبة. الإكرامية من غير نسبة.
-- **المطابقة:** `Driver::available()->suitableFor($trip)` بيرجّع السائقين اللي عربيتهم فيها كل التجهيزات المطلوبة ومعتمدة. لسه عليك تفلتر بالمسافة وتفضيلات السائق.
-- **التشفير:** ملاحظات الاحتياجات والرقم القومي ورقم الحساب البنكي متشفرين بـ `APP_KEY`. لو المفتاح ضاع البيانات دي مش هترجع، فاحتفظ بنسخة منه في مكان آمن.
-- **الكروت:** ماتخزنش رقم الكارت أبدًا، خزّن الـ token اللي شركة الدفع بتديهولك.
-- **المستندات:** ارفعها على disk خاص (`local`) مش `public`.
-- **الحالات والأرصدة** مش في `$fillable` عن قصد، عشان محدش يغيرها من الـ API. غيّرها بـ `forceFill` أو بتعيين مباشر.
-- **تنضيف دوري:** اعمل scheduled job يمسح القديم من `trip_locations` و`verification_codes`.
-
-لدخول الموبايل شغّل `php artisan install:api`، وبيضيف جدول الـ tokens بتاع Sanctum. زوّد بعدها `HasApiTokens` في `User`.
-
-## لازم تراجعه قبل الإطلاق
-
-- **الأسعار** في `vehicle_types` أمثلة على أساس أسعار التصميم.
-- **نسبة الخدمة 15%** ورسوم عدم الحضور 20 جنيه من التصميم، وأقل سحب 50 جنيه رقم من عندي. كلهم في `app_settings`.
-- **رقم وإيميل الدعم** فاضيين في `app_settings`.
-- **نصوص الشروط والخصوصية** (`legal_documents`) فاضية، ومحتاجة نص يراجعه محامي.
-- **مدة الاحتفاظ** بالبيانات الصحية والمستندات، راجعها مع محامي حسب قانون حماية البيانات.
+وعلى السيرفر:
+- `APP_ENV=production` و`APP_DEBUG=false` و`MAAK_FAKE_PAYMENTS=false`، وHTTPS.
+- شغّل القوائم بس: `php artisan db:seed --class=CatalogSeeder --force`
+- سطر cron واحد: `* * * * * php /path/artisan schedule:run`، وqueue worker شغال على طول.
+- احتفظ بنسخة من `APP_KEY`. من غيرها الرقم القومي وملاحظات الاحتياجات والحسابات البنكية مش هتتقري.
+- راجع الأسعار ونسبة الخدمة في `app_settings` و`vehicle_types`، وضيف نص الشروط والخصوصية في `legal_documents`.
+- SOS بيبلّغ جهات الاتصال وفريق الأمان، ومابيتصلش بالشرطة أو الإسعاف. لازم موظف يتابع `staff/sos` طول الوقت، والتطبيق يعرض أرقام الطوارئ.

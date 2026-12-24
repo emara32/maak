@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/tr.dart';
+import '../settings/access.dart';
+import '../settings/app_settings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'app_icon.dart';
 import 'app_icons.dart';
 import 'tr_text.dart';
+
+/// Added to buttons while larger touch targets are on.
+double get _extra =>
+    AppSettings.instance.access.has(Access.largeTargets) ? 8 : 0;
 
 enum ButtonKind {
   primary,
@@ -134,7 +140,7 @@ class AppButton extends StatelessWidget {
           child: InkWell(
             onTap: onTap,
             child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: height),
+              constraints: BoxConstraints(minHeight: height + _extra),
               child: Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: expand ? 12 : (height < 46 ? 12 : 18),
@@ -199,6 +205,7 @@ class CircleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = this.size < 56 ? this.size + _extra : this.size;
     final corners = BorderRadius.circular(radius ?? size / 2);
     return Semantics(
       button: true,
@@ -287,7 +294,7 @@ class TextLink extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(8),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 44),
+          constraints: BoxConstraints(minHeight: 44 + _extra),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Center(

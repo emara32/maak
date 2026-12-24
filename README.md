@@ -36,7 +36,7 @@ flutter run
 flutter test
 ```
 
-The tests open every screen at two phone sizes, in both languages and appearances, and fail on any layout overflow. They also check the opening flow, the language switch, Google sign-in buttons and the three-second SOS hold.
+The tests open every screen at two phone sizes, in both languages and appearances, and fail on any layout overflow. They open them again on a small phone with every accessibility option on. They also check the live map, the opening flow, the language switch, Google sign-in buttons and the three-second SOS hold.
 
 ## Project structure
 
@@ -47,7 +47,8 @@ lib/
   theme/        colours, text styles and shadows
   widgets/      shared components
   services/     sign-in and emergency actions
-  settings/     language and appearance, saved on the phone
+  settings/     language, appearance and accessibility, saved on the phone
+  maps/         places, roads, addresses and GPS
   l10n/         Arabic text
   screens/
     onboarding/  booking/  ride/  payments/  profile/  safety/  advanced/
@@ -56,12 +57,18 @@ assets/         images, illustrations and fonts
 test/           widget tests
 ```
 
+## Backend
+
+`backend/` holds the Laravel API, the database and the staff dashboard. The app is **not connected to it yet**. See `backend/README.md`.
+
 ## Current limitations
 
 - The SOS button and emergency call are simulated. **They do not contact anyone.**
-- Sign-in, payments, maps, chat, voice and file uploads are simulated.
 - **Continue with Google** is a button only. Connect `lib/services/auth_service.dart` to the `google_sign_in` package, and add Google's own logo as `assets/images/google_logo.png`.
-- Language and appearance are saved and applied. The accessibility settings and the text size are not applied across the app yet.
+- The app shows sample data. Sign-in, payments, chat and file uploads are simulated.
+- The map uses the free public servers of OpenStreetMap, OSRM and Nominatim, which are meant for light use. Change the addresses in `lib/maps/map_service.dart` before a real launch.
+- "Use My Current Location" uses the GPS of the phone and sends the chosen point to Nominatim to get its address. Drivers and trips on the map are samples.
+- Voice guidance uses the voice of the phone and works on Android only.
 
 ## Adding text
 
@@ -70,7 +77,3 @@ Write the English text in the screen with `TrText` or `tr()`, and add its Arabic
 ## Fonts
 
 Poppins and IBM Plex Sans Arabic. Their licences are in `assets/fonts`.
-
-## Database
-
-The [`backend`](backend) folder holds the database for the future Laravel API: migrations, models, enums and seed data for MySQL 8. The entity relationship diagram is in [`backend/maak_erd.pdf`](backend/maak_erd.pdf).

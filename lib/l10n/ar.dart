@@ -2511,4 +2511,18 @@ const arabicText = <String, String>{
   '− EGP 75': '\u2066−75\u2069 ج.م',
   '− EGP 75.00': '\u2066−75.00\u2069 ج.م',
   '✓ Sent to your driver: “{0}”': '✓ أُرسلت إلى سائقك: “{0}”',
+  'Finding the address…':
+      'جارٍ معرفة العنوان…',
+  'Finding your location…':
+      'جارٍ تحديد موقعك…',
+  'The map now shows your current location.':
+      'الخريطة تعرض موقعك الحالي الآن.',
+  'Turn on location in your phone, then try again.':
+      'شغّل خدمة الموقع في هاتفك ثم حاول مرة أخرى.',
+  "Allow location for MA'AK in your phone settings, then try again.":
+      'اسمح لتطبيق معاك باستخدام الموقع من إعدادات هاتفك ثم حاول مرة أخرى.',
+  'Without location access, move the map to choose the place.':
+      'من دون إذن الموقع، حرّك الخريطة لاختيار المكان.',
+  'Your location was not found. Move the map to choose the place.':
+      'لم نتمكن من تحديد موقعك. حرّك الخريطة لاختيار المكان.',
 };

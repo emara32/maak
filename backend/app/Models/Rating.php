@@ -41,12 +41,12 @@ class Rating extends Model
 
     public function rater(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'rater_id');
+        return $this->belongsTo(User::class, 'rater_id')->withTrashed();
     }
 
     public function rated(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'rated_id');
+        return $this->belongsTo(User::class, 'rated_id')->withTrashed();
     }
 
     public function tags(): BelongsToMany

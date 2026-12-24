@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:latlong2/latlong.dart';
 
+import '../../maps/map_service.dart';
 import '../../widgets/widgets.dart';
 
 /// 10 - Select location
@@ -11,9 +13,64 @@ class MapSelectScreen extends StatefulWidget {
 }
 
 class _MapSelectScreenState extends State<MapSelectScreen> {
+  static const _mapLabel =
+      'Street map of Nasr City with the chosen location marked';
+
   double _zoom = 1;
+  String _address = '12 El Nasr Street, Nasr City, Cairo';
+  int _search = 0;
+  bool _locating = false;
 
   void _setZoom(double value) => setState(() => _zoom = value.clamp(1.0, 1.75));
+
+  void _zoomBy(int step) {
+    MapRemote.instance.zoom(step.toDouble());
+    _setZoom(_zoom + 0.25 * step);
+  }
+
+  /// Writes the address of the place under the pin.
+  Future<void> _pick(LatLng place) async {
+    final search = ++_search;
+    setState(() => _address = 'Finding the address…');
+    final address = await MapService.address(place);
+    // A newer place was chosen while this one was looked up.
+    if (!mounted || search != _search) return;
+    setState(
+      () => _address = address ??
+          '${place.latitude.toStringAsFixed(5)}, '
+              '${place.longitude.toStringAsFixed(5)}',
+    );
+  }
+
+  Future<void> _useMyPlace() async {
+    if (!LiveMap.enabled) {
+      _setZoom(1);
+      showMessage(context, 'Using your current location: Nasr City, Cairo.');
+      return;
+    }
+    if (_locating) return;
+    _locating = true;
+    showMessage(context, 'Finding your location…');
+    final (place, problem) = await Gps.find();
+    _locating = false;
+    if (!mounted) return;
+    if (place != null) {
+      MapRemote.instance.show(place);
+      showMessage(context, 'The map now shows your current location.');
+      return;
+    }
+    showMessage(
+      context,
+      switch (problem) {
+        GpsProblem.off => 'Turn on location in your phone, then try again.',
+        GpsProblem.blocked =>
+          "Allow location for MA'AK in your phone settings, then try again.",
+        GpsProblem.denied =>
+          'Without location access, move the map to choose the place.',
+        _ => 'Your location was not found. Move the map to choose the place.',
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,20 +94,25 @@ class _MapSelectScreenState extends State<MapSelectScreen> {
             child: Stack(
               children: [
                 Positioned.fill(
-                  child: MapBackground(
-                    'map_select',
-                    aspectRatio: 432 / 770,
-                    label: 'Street map of Nasr City with the chosen location '
-                        'marked',
-                    scale: _zoom,
-                  ),
+                  child: LiveMap.enabled
+                      ? LiveMap(
+                          MapScene.select,
+                          label: _mapLabel,
+                          onPick: _pick,
+                        )
+                      : MapBackground(
+                          'map_select',
+                          aspectRatio: 432 / 770,
+                          label: _mapLabel,
+                          scale: _zoom,
+                        ),
                 ),
                 Positioned(
                   top: 24,
                   right: AppTheme.margin,
                   child: ZoomControls(
-                    onIn: () => _setZoom(_zoom + 0.25),
-                    onOut: () => _setZoom(_zoom - 0.25),
+                    onIn: () => _zoomBy(1),
+                    onOut: () => _zoomBy(-1),
                   ),
                 ),
                 Positioned(
@@ -66,9 +128,14 @@ class _MapSelectScreenState extends State<MapSelectScreen> {
                         size: 52,
                         shadow: true,
                         color: AppColors.turquoiseText,
-                        onTap: () => _setZoom(1),
+                        onTap: _useMyPlace,
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 10),
+                      const Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: MapCredit(),
+                      ),
+                      const SizedBox(height: 4),
                       _addressCard(context),
                     ],
                   ),
@@ -92,10 +159,10 @@ class _MapSelectScreenState extends State<MapSelectScreen> {
             children: [
               const IconTile(AppIcons.pinFilled, size: 44, radius: 14),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: LabelValue(
                   'Selected Location',
-                  '12 El Nasr Street, Nasr City, Cairo',
+                  _address,
                   valueSize: 15,
                 ),
               ),
@@ -120,10 +187,7 @@ class _MapSelectScreenState extends State<MapSelectScreen> {
             kind: ButtonKind.outlined,
             height: 50,
             icon: AppIcons.navigation,
-            onTap: () => showMessage(
-              context,
-              'Using your current location: Nasr City, Cairo.',
-            ),
+            onTap: _useMyPlace,
           ),
         ],
       ),

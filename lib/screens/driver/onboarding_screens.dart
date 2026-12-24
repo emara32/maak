@@ -190,6 +190,7 @@ class DriverLocationPermScreen extends StatelessWidget {
           PictureFrame(
             height: 260,
             child: DriverMap(
+              scene: MapScene.near,
               label: 'Map of Nasr City',
               height: 260,
               area: Size(440, 400),
