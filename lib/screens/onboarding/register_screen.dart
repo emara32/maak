@@ -67,13 +67,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
           ),
         ),
         const SizedBox(height: 20),
-        Text(
+        TrText(
           'Create Your Account',
           textAlign: TextAlign.center,
           style: AppText.bold(28),
         ),
         const SizedBox(height: 8),
-        Text(
+        TrText(
           'Tell us a little about yourself so we can make every journey '
           'comfortable.',
           textAlign: TextAlign.center,

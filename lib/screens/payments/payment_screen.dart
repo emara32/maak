@@ -67,8 +67,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(method.label, style: AppText.semi(16)),
-                      Text(method.subtitle ?? '', style: AppText.regular(13)),
+                      TrText(method.label, style: AppText.semi(16)),
+                      TrText(method.subtitle ?? '', style: AppText.regular(13)),
                     ],
                   ),
                 ),
@@ -96,8 +96,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Add New Payment Method', style: AppText.semi(16)),
-                    Text(
+                    TrText('Add New Payment Method', style: AppText.semi(16)),
+                    TrText(
                       'Add another payment option.',
                       style: AppText.regular(13),
                     ),
@@ -129,18 +129,18 @@ class _PaymentScreenState extends State<PaymentScreen> {
             size: 44,
             radius: 13,
             background: Color(0x24FFFFFF),
-            color: AppColors.white,
+            color: AppColors.onDark,
           ),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                TrText(
                   'Total Trip Fare',
                   style: AppText.medium(14, color: AppColors.onBand),
                 ),
-                Text(
+                TrText(
                   'Nasr City → Cairo University',
                   style: AppText.regular(13, color: AppColors.onBand),
                 ),
@@ -148,7 +148,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             ),
           ),
           const SizedBox(width: 10),
-          Text('EGP 120', style: AppText.bold(25, color: AppColors.white)),
+          TrText('EGP 120', style: AppText.bold(25, color: AppColors.onDark)),
         ],
       ),
     );

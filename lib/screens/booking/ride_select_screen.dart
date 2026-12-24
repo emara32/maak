@@ -90,14 +90,14 @@ class _RideSelectScreenState extends State<RideSelectScreen> {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                child: TrText(
                   'Estimated Trip: 25 min',
                   style: AppText.medium(14.5),
                 ),
               ),
               Flexible(
                 child: TextLink(
-                  '${ride.summary} · EGP ${ride.price}',
+                  trf('{0} · EGP {1}', [ride.summary, ride.price]),
                   size: 13.5,
                   color: AppColors.textSoft,
                   onTap: () => go(context, Routes.matching),
@@ -142,7 +142,7 @@ class _RideSelectScreenState extends State<RideSelectScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(ride.name, style: AppText.semi(16)),
+                    TrText(ride.name, style: AppText.semi(16)),
                     Row(
                       children: [
                         AppIcon(
@@ -154,7 +154,7 @@ class _RideSelectScreenState extends State<RideSelectScreen> {
                         ),
                         const SizedBox(width: 5),
                         Expanded(
-                          child: Text(
+                          child: TrText(
                             ride.feature,
                             style: AppText.medium(
                               13,
@@ -173,7 +173,7 @@ class _RideSelectScreenState extends State<RideSelectScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text('EGP ${ride.price}', style: AppText.semi(16)),
+                  TrText(trf('EGP {0}', [ride.price]), style: AppText.semi(16)),
                   const SizedBox(height: 4),
                   SelectMark(on: i == _selected, radio: true, size: 24),
                 ],
@@ -186,11 +186,11 @@ class _RideSelectScreenState extends State<RideSelectScreen> {
             runSpacing: 6,
             children: [
               Pill(
-                '${ride.seats} passengers',
+                trf('{0} passengers', [ride.seats]),
                 icon: AppIcons.people,
                 tone: Tone.neutral,
               ),
-              Pill('Arrives in ${ride.wait} min', icon: AppIcons.clock),
+              Pill(trf('Arrives in {0} min', [ride.wait]), icon: AppIcons.clock),
             ],
           ),
         ],

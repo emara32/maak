@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/tr.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'app_icon.dart';
 import 'app_icons.dart';
+import 'tr_text.dart';
 
 /// The tick box and radio mark used on every selectable item.
 class SelectMark extends StatelessWidget {
@@ -91,7 +93,7 @@ class OptionRow extends StatelessWidget {
       checked: on,
       inMutuallyExclusiveGroup: radio,
       child: Material(
-        color: on ? AppColors.white : const Color(0xA6FFFFFF),
+        color: on ? AppColors.white : AppColors.glass,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(
@@ -103,7 +105,7 @@ class OptionRow extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 9, 14, 9),
+            padding: const EdgeInsetsDirectional.fromSTEB(10, 9, 14, 9),
             child: Row(
               children: [
                 IconTile(
@@ -114,7 +116,7 @@ class OptionRow extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(choice.label, style: AppText.semi(15)),
+                  child: TrText(choice.label, style: AppText.semi(15)),
                 ),
                 const SizedBox(width: 10),
                 SelectMark(on: on, radio: radio),
@@ -156,7 +158,7 @@ class OptionCard extends StatelessWidget {
     final Color background;
     final Color line;
     if (onPanel) {
-      background = on ? AppColors.white : const Color(0xA6FFFFFF);
+      background = on ? AppColors.white : AppColors.glass;
       line = on ? own.fill : AppColors.white;
     } else {
       background = on ? AppColors.mintSelected : AppColors.white;
@@ -194,10 +196,10 @@ class OptionCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 10),
-                Text(choice.label, style: AppText.semi(14.5)),
+                TrText(choice.label, style: AppText.semi(14.5)),
                 if (choice.subtitle != null) ...[
                   const SizedBox(height: 6),
-                  Text(choice.subtitle!, style: AppText.regular(12.5)),
+                  TrText(choice.subtitle!, style: AppText.regular(12.5)),
                 ],
               ],
             ),
@@ -250,20 +252,20 @@ class OptionPanel extends StatelessWidget {
                 tone: tone,
                 filled: true,
                 background: plain ? AppColors.darkTeal : null,
-                color: plain ? AppColors.white : null,
+                color: plain ? AppColors.onDark : null,
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: Semantics(
                   header: true,
-                  child: Text(title, style: AppText.semi(17)),
+                  child: TrText(title, style: AppText.semi(17)),
                 ),
               ),
             ],
           ),
           if (subtitle != null) ...[
             const SizedBox(height: 8),
-            Text(subtitle!, style: AppText.regular(13)),
+            TrText(subtitle!, style: AppText.regular(13)),
           ],
           const SizedBox(height: 14),
           child,
@@ -329,7 +331,7 @@ class AppSwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       toggled: on,
-      label: label,
+      label: tr(label),
       excludeSemantics: true,
       onTap: onTap,
       child: GestureDetector(
@@ -349,14 +351,14 @@ class AppSwitch extends StatelessWidget {
                     ? AlignmentDirectional.centerEnd
                     : AlignmentDirectional.centerStart,
                 decoration: BoxDecoration(
-                  color: on ? AppColors.emerald : AppColors.outline,
+                  color: on ? AppColors.emerald : AppColors.track,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Container(
                   width: 26,
                   height: 26,
                   decoration: const BoxDecoration(
-                    color: AppColors.white,
+                    color: AppColors.onDark,
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
@@ -369,7 +371,7 @@ class AppSwitch extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 4),
-              Text(
+              TrText(
                 on ? 'ON' : 'OFF',
                 style: AppText.semi(
                   12,
@@ -423,7 +425,7 @@ class SegmentBar extends StatelessWidget {
                       constraints: const BoxConstraints(minHeight: 44),
                       child: Center(
                         heightFactor: 1,
-                        child: Text(
+                        child: TrText(
                           labels[i],
                           textAlign: TextAlign.center,
                           style: AppText.semi(
@@ -510,7 +512,7 @@ class ChoiceTag extends StatelessWidget {
                       const SizedBox(width: 7),
                     ],
                     Flexible(
-                      child: Text(
+                      child: TrText(
                         label,
                         style: AppText.semi(13.5, color: color),
                         textAlign: TextAlign.center,

@@ -38,7 +38,7 @@ class _TrustedContactsScreenState extends State<TrustedContactsScreen> {
               const Art('contacts', width: 112, height: 76),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(
+                child: TrText(
                   'Stay connected with people you trust during your journeys.',
                   style: AppText.medium(14.5),
                 ),
@@ -113,13 +113,13 @@ class _TrustedContactsScreenState extends State<TrustedContactsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(name, style: AppText.semi(16)),
+                TrText(name, style: AppText.semi(16)),
                 if (primary)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 2),
                     child: Pill('Primary', icon: AppIcons.starSolid),
                   ),
-                Text(relation, style: AppText.regular(13.5)),
+                TrText(relation, style: AppText.regular(13.5)),
                 Row(
                   children: [
                     const AppIcon(
@@ -128,7 +128,7 @@ class _TrustedContactsScreenState extends State<TrustedContactsScreen> {
                       color: AppColors.emeraldText,
                     ),
                     const SizedBox(width: 5),
-                    Flexible(child: Text(phone, style: AppText.medium(13.5))),
+                    Flexible(child: TrText(phone, style: AppText.medium(13.5))),
                   ],
                 ),
               ],
@@ -136,16 +136,16 @@ class _TrustedContactsScreenState extends State<TrustedContactsScreen> {
           ),
           CircleButton(
             AppIcons.edit,
-            label: 'Edit $name',
+            label: trf('Edit {0}', [name]),
             background: Colors.transparent,
             onTap: () => showMessage(
               context,
-              "You can now edit $firstName's details.",
+              trf("You can now edit {0}'s details.", [firstName]),
             ),
           ),
           CircleButton(
             AppIcons.more,
-            label: 'More options for $name',
+            label: trf('More options for {0}', [name]),
             background: Colors.transparent,
             onTap: onMore,
           ),

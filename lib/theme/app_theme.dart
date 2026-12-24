@@ -1,10 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../settings/app_settings.dart';
 import 'app_colors.dart';
 
 /// Text styles. Poppins for Latin text, IBM Plex Sans Arabic for Arabic.
 abstract final class AppText {
-  static const fallback = ['IBMPlexSansArabic'];
+  static const _latin = 'Poppins';
+  static const _arabic = 'IBMPlexSansArabic';
+
+  /// The main font follows the language. The other one fills the gaps.
+  static String get family =>
+      AppSettings.instance.isArabic ? _arabic : _latin;
+  static List<String> get fallback =>
+      AppSettings.instance.isArabic ? const [_latin] : const [_arabic];
+
+  /// Wide letters for small headings. Arabic letters stay joined.
+  static double get spaced => AppSettings.instance.isArabic ? 0 : 0.7;
 
   static TextStyle _style(
     double size,
@@ -13,7 +25,7 @@ abstract final class AppText {
     double height,
   ) {
     return TextStyle(
-      fontFamily: 'Poppins',
+      fontFamily: family,
       fontFamilyFallback: fallback,
       fontSize: size,
       fontWeight: weight,
@@ -58,20 +70,26 @@ abstract final class AppTheme {
   /// Horizontal margin of every screen.
   static const margin = 24.0;
 
-  static ThemeData get light {
+  /// Status bar icons for pages without a teal header.
+  static SystemUiOverlayStyle get pageOverlay =>
+      AppColor.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark;
+
+  static ThemeData get current {
+    final brightness = AppColor.dark ? Brightness.dark : Brightness.light;
     return ThemeData(
       useMaterial3: true,
-      fontFamily: 'Poppins',
+      fontFamily: AppText.family,
       fontFamilyFallback: AppText.fallback,
       scaffoldBackgroundColor: AppColors.cream,
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.emerald,
+        brightness: brightness,
         primary: AppColors.emerald,
         onPrimary: AppColors.deepTeal,
         secondary: AppColors.darkTeal,
-        onSecondary: AppColors.white,
+        onSecondary: AppColors.onDark,
         error: AppColors.emergency,
-        onError: AppColors.white,
+        onError: AppColors.onDark,
         surface: AppColors.white,
         onSurface: AppColors.text,
       ),

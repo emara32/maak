@@ -83,7 +83,7 @@ class _EmergencyScreenState extends State<EmergencyScreen>
         const SizedBox(height: 12),
         Semantics(
           liveRegion: true,
-          child: Text(
+          child: TrText(
             status,
             textAlign: TextAlign.center,
             style: AppText.semi(
@@ -99,14 +99,14 @@ class _EmergencyScreenState extends State<EmergencyScreen>
           title: 'Call Emergency Services',
           titleSize: 16,
           subtitle: 'Contact emergency assistance.',
-          line: const Color(0xFFEFA9AD),
+          line: AppColors.redLine,
           tile: const IconTile(
             AppIcons.phone,
             tone: Tone.red,
             size: 46,
             radius: 14,
             background: AppColors.emergency,
-            color: AppColors.white,
+            color: AppColors.onDark,
           ),
           onTap: _call,
         ),
@@ -155,7 +155,7 @@ class _EmergencyScreenState extends State<EmergencyScreen>
     };
     return Semantics(
       button: true,
-      label: 'SOS. $hint',
+      label: trf('SOS. {0}', [hint]),
       excludeSemantics: true,
       // Screen readers cannot hold: one activation starts the three seconds,
       // a second one cancels them.
@@ -173,7 +173,7 @@ class _EmergencyScreenState extends State<EmergencyScreen>
             children: [
               Container(
                 decoration: const BoxDecoration(
-                  color: Color(0xFFF7C9CC),
+                  color: AppColors.redRing,
                   shape: BoxShape.circle,
                 ),
               ),
@@ -198,13 +198,13 @@ class _EmergencyScreenState extends State<EmergencyScreen>
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
+                    TrText(
                       'SOS',
-                      style: AppText.bold(33, color: AppColors.white),
+                      style: AppText.bold(33, color: AppColors.onDark),
                     ),
-                    Text(
+                    TrText(
                       hint,
-                      style: AppText.medium(12.5, color: AppColors.white),
+                      style: AppText.medium(12.5, color: AppColors.onDark),
                     ),
                   ],
                 ),

@@ -33,7 +33,7 @@ class _TrackingScreenState extends State<TrackingScreen> {
               children: [
                 const Pill('Trip in Progress', dot: true),
                 const SizedBox(height: 3),
-                Text('To Cairo University, Giza', style: AppText.semi(15)),
+                TrText('To Cairo University, Giza', style: AppText.semi(15)),
               ],
             ),
           ),
@@ -86,24 +86,24 @@ class _TrackingScreenState extends State<TrackingScreen> {
         handleLabel: 'Expand trip details',
         onHandleTap: () => swap(context, Routes.tripProgress),
         children: [
-          Text("You're on Your Way", style: AppText.semi(20)),
+          TrText("You're on Your Way", style: AppText.semi(20)),
           const SizedBox(height: 2),
           Row(
             children: [
               const AppIcon(
                 AppIcons.pinFilled,
                 size: 16,
-                color: AppColors.darkTeal,
+                color: AppColors.tealInk,
               ),
               const SizedBox(width: 8),
               Flexible(
                 child: Text.rich(
                   TextSpan(
-                    text: 'Destination: ',
+                    text: '${tr('Destination')}: ',
                     style: AppText.regular(14.5),
                     children: [
                       TextSpan(
-                        text: 'Cairo University',
+                        text: tr('Cairo University'),
                         style: AppText.semi(14.5),
                       ),
                     ],

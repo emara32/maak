@@ -11,7 +11,7 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: AppTheme.pageOverlay,
       child: Scaffold(
         body: Stack(
           children: [
@@ -24,10 +24,16 @@ class WelcomeScreen extends StatelessWidget {
             ),
             SafeArea(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(24, 42, 24, 150),
+                padding: const EdgeInsets.fromLTRB(24, 14, 24, 150),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    // Always at the top right, in both languages.
+                    const Align(
+                      alignment: Alignment.topRight,
+                      child: LanguageSwitch(),
+                    ),
+                    const SizedBox(height: 18),
                     const AspectRatio(
                       aspectRatio: 400 / 340,
                       child: Art(
@@ -37,7 +43,7 @@ class WelcomeScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 36),
-                    Text(
+                    TrText(
                       "Welcome to MA'AK",
                       textAlign: TextAlign.center,
                       style: AppText.bold(32),
@@ -46,7 +52,7 @@ class WelcomeScreen extends StatelessWidget {
                     Center(
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 310),
-                        child: Text(
+                        child: TrText(
                           'Your journey, your way. Accessible rides for '
                           'everyone.',
                           textAlign: TextAlign.center,

@@ -37,14 +37,14 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const dots = [AppColors.mint, AppColors.white, AppColors.gold];
+    const dots = [AppColors.mint, AppColors.onDark, AppColors.gold];
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
         backgroundColor: AppColors.deepTeal,
         body: Semantics(
           button: true,
-          label: 'Continue to welcome',
+          label: tr('Continue to welcome'),
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: _continue,

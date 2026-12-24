@@ -46,14 +46,14 @@ class _RatingScreenState extends State<RatingScreen> {
         const SizedBox(height: 14),
         Semantics(
           header: true,
-          child: Text(
+          child: TrText(
             'How Was Your Ride?',
             textAlign: TextAlign.center,
             style: AppText.bold(28),
           ),
         ),
         const SizedBox(height: 6),
-        Text(
+        TrText(
           'Your feedback helps us improve accessible transportation.',
           textAlign: TextAlign.center,
           style: AppText.regular(15),
@@ -69,8 +69,8 @@ class _RatingScreenState extends State<RatingScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Ahmed Mohamed', style: AppText.semi(16)),
-                    Text('Toyota Hiace', style: AppText.regular(13.5)),
+                    TrText('Ahmed Mohamed', style: AppText.semi(16)),
+                    TrText('Toyota Hiace', style: AppText.regular(13.5)),
                   ],
                 ),
               ),
@@ -85,8 +85,8 @@ class _RatingScreenState extends State<RatingScreen> {
         const SizedBox(height: 4),
         Semantics(
           liveRegion: true,
-          child: Text(
-            '${_words[_rating - 1]} · $_rating out of 5',
+          child: TrText(
+            trf('{0} · {1} out of 5', [_words[_rating - 1], _rating]),
             textAlign: TextAlign.center,
             style: AppText.semi(15, color: AppColors.goldText),
           ),
@@ -131,7 +131,7 @@ class _RatingScreenState extends State<RatingScreen> {
     return Semantics(
       button: true,
       selected: n == _rating,
-      label: n == 1 ? '1 star' : '$n stars',
+      label: n == 1 ? tr('1 star') : trf('{0} stars', [n]),
       child: InkResponse(
         onTap: () => setState(() => _rating = n),
         radius: 30,

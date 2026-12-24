@@ -4,6 +4,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'app_icon.dart';
 import 'app_icons.dart';
+import 'tr_text.dart';
 
 /// White rounded card. With [onTap] it becomes a button.
 class AppCard extends StatelessWidget {
@@ -105,9 +106,9 @@ class NavCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(title, style: AppText.semi(titleSize)),
+                TrText(title, style: AppText.semi(titleSize)),
                 if (subtitle != null)
-                  Text(subtitle!, style: AppText.regular(12.5)),
+                  TrText(subtitle!, style: AppText.regular(12.5)),
               ],
             ),
           ),
@@ -144,7 +145,7 @@ class SectionTitle extends StatelessWidget {
           Expanded(
             child: Semantics(
               header: true,
-              child: Text(text, style: AppText.semi(16)),
+              child: TrText(text, style: AppText.semi(16)),
             ),
           ),
           if (trailing != null) trailing!,
@@ -201,7 +202,7 @@ class Pill extends StatelessWidget {
             const SizedBox(width: 5),
           ],
           Flexible(
-            child: Text(label, style: AppText.semi(size, color: ink)),
+            child: TrText(label, style: AppText.semi(size, color: ink)),
           ),
         ],
       ),
@@ -240,8 +241,8 @@ class InfoNote extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (title != null) Text(title!, style: AppText.semi(15)),
-                Text(text, style: AppText.medium(14)),
+                if (title != null) TrText(title!, style: AppText.semi(15)),
+                TrText(text, style: AppText.medium(14)),
               ],
             ),
           ),
@@ -271,7 +272,7 @@ class FootNote extends StatelessWidget {
       children: [
         AppIcon(icon, size: 16, color: color),
         const SizedBox(width: 8),
-        Flexible(child: Text(text, style: AppText.medium(13, color: color))),
+        Flexible(child: TrText(text, style: AppText.medium(13, color: color))),
       ],
     );
   }
@@ -298,8 +299,8 @@ class LabelValue extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(label, style: AppText.medium(12, color: AppColors.textSoft)),
-        Text(value, style: AppText.semi(valueSize, color: valueColor)),
+        TrText(label, style: AppText.medium(12, color: AppColors.textSoft)),
+        TrText(value, style: AppText.semi(valueSize, color: valueColor)),
       ],
     );
   }
@@ -322,13 +323,13 @@ class DetailRow extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: gap),
       child: Row(
         children: [
-          Text(label, style: AppText.regular(14)),
+          TrText(label, style: AppText.regular(14)),
           const SizedBox(width: 12),
           Expanded(
             child: Align(
               alignment: AlignmentDirectional.centerEnd,
               child: child ??
-                  Text(
+                  TrText(
                     value,
                     style: AppText.semi(14),
                     textAlign: TextAlign.end,
@@ -369,7 +370,7 @@ class RouteSteps extends StatelessWidget {
             height: 20,
             alignment: Alignment.center,
             decoration: const BoxDecoration(
-              color: Color(0xFFC4F2E4),
+              color: AppColors.mintRing,
               shape: BoxShape.circle,
             ),
             child: Container(
@@ -388,7 +389,7 @@ class RouteSteps extends StatelessWidget {
           width: 2,
           height: 10,
           margin: const EdgeInsetsDirectional.only(start: 16),
-          color: const Color(0xFF9CC2BB),
+          color: AppColors.dash,
         ),
         step(
           const AppIcon(
@@ -500,9 +501,9 @@ class PlateBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(7),
-        border: Border.all(color: AppColors.darkTeal, width: 1.5),
+        border: Border.all(color: AppColors.tealInk, width: 1.5),
       ),
-      child: Text(plate, style: AppText.semi(14)),
+      child: TrText(plate, style: AppText.semi(14)),
     );
   }
 }
@@ -523,7 +524,7 @@ class RatingBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(rating, style: AppText.semi(13, color: AppColors.goldText)),
+          TrText(rating, style: AppText.semi(13, color: AppColors.goldText)),
           const SizedBox(width: 4),
           const AppIcon(AppIcons.starSolid, size: 12, color: AppColors.gold),
         ],
@@ -551,7 +552,7 @@ class CheckLine extends StatelessWidget {
             color: AppColors.emeraldText,
           ),
           const SizedBox(width: 10),
-          Expanded(child: Text(text, style: AppText.medium(size))),
+          Expanded(child: TrText(text, style: AppText.medium(size))),
         ],
       ),
     );

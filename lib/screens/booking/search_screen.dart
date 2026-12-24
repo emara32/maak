@@ -11,8 +11,9 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  final _pickup =
-      TextEditingController(text: 'Current Location – Nasr City, Cairo');
+  final _pickup = TextEditingController(
+    text: tr('Current Location – Nasr City, Cairo'),
+  );
   final _destination = TextEditingController();
 
   @override
@@ -109,7 +110,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
           const SizedBox(height: 8),
           Container(
-            padding: const EdgeInsets.fromLTRB(14, 7, 8, 7),
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 7, 8, 7),
             decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: BorderRadius.circular(16),
@@ -169,8 +170,8 @@ class _SearchScreenState extends State<SearchScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(name, style: AppText.semi(14)),
-                Text(area, style: AppText.regular(12.5)),
+                TrText(name, style: AppText.semi(14)),
+                TrText(area, style: AppText.regular(12.5)),
               ],
             ),
           ),
@@ -200,20 +201,20 @@ class _PlainField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ExcludeSemantics(
-          child: Text(
+          child: TrText(
             label,
             style: AppText.medium(12, color: AppColors.textSoft),
           ),
         ),
         Semantics(
-          label: label,
+          label: tr(label),
           child: TextField(
             controller: controller,
             onSubmitted: onSubmitted,
             textInputAction: TextInputAction.search,
             style: AppText.semi(14.5),
             decoration: InputDecoration.collapsed(
-              hintText: hint,
+              hintText: tr(hint),
               hintStyle: AppText.medium(14.5, color: AppColors.textSoft),
             ),
           ),

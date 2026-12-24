@@ -96,7 +96,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           if (i == 0 || shown[i - 1].group != shown[i].group)
             Padding(
               padding: const EdgeInsets.only(top: 8, bottom: 8),
-              child: Text(
+              child: TrText(
                 shown[i].group,
                 style: AppText.semi(14, color: AppColors.textSoft),
               ),
@@ -130,17 +130,17 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 Row(
                   children: [
                     Expanded(
-                      child: Text(notice.title, style: AppText.semi(15.5)),
+                      child: TrText(notice.title, style: AppText.semi(15.5)),
                     ),
                     const SizedBox(width: 8),
-                    Text(
+                    TrText(
                       notice.time,
                       style: AppText.medium(12.5, color: AppColors.textSoft),
                     ),
                     if (unread) ...[
                       const SizedBox(width: 8),
                       Semantics(
-                        label: 'Unread',
+                        label: tr('Unread'),
                         child: Container(
                           width: 9,
                           height: 9,
@@ -153,7 +153,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     ],
                   ],
                 ),
-                Text(notice.text, style: AppText.regular(13.5)),
+                TrText(notice.text, style: AppText.regular(13.5)),
               ],
             ),
           ),
@@ -185,13 +185,13 @@ class _NotificationsEmptyScreenState extends State<NotificationsEmptyScreen> {
         const SizedBox(height: 130),
         const Art('empty_notifications', height: 200),
         const SizedBox(height: 18),
-        Text(
+        TrText(
           "You're all caught up!",
           textAlign: TextAlign.center,
           style: AppText.bold(22),
         ),
         const SizedBox(height: 6),
-        Text(
+        TrText(
           'No new notifications.',
           textAlign: TextAlign.center,
           style: AppText.regular(15),

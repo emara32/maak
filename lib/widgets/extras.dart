@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'tr_text.dart';
 
 /// Numbered heading.
 class StepTitle extends StatelessWidget {
@@ -24,14 +25,14 @@ class StepTitle extends StatelessWidget {
           ),
           child: Text(
             '$number',
-            style: AppText.semi(14, color: AppColors.white, height: 1.1),
+            style: AppText.semi(14, color: AppColors.onDark, height: 1.1),
           ),
         ),
         const SizedBox(width: 10),
         Expanded(
           child: Semantics(
             header: true,
-            child: Text(title, style: AppText.semi(18)),
+            child: TrText(title, style: AppText.semi(18)),
           ),
         ),
       ],

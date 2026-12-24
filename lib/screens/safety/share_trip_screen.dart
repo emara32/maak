@@ -23,8 +23,10 @@ class _ShareTripScreenState extends State<ShareTripScreen> {
       if (_contacts) '3 trusted contacts',
       if (_link) 'a live link',
     ];
-    final who = targets.isEmpty ? 'no one yet' : targets.join(' and ');
-    return 'With $who · ${_durations[_duration]}';
+    final who = targets.isEmpty
+        ? tr('no one yet')
+        : targets.map(tr).join(tr(' and '));
+    return trf('With {0} · {1}', [who, _durations[_duration]]);
   }
 
   void _setActive(bool value) => setState(() => _active = value);
@@ -62,7 +64,7 @@ class _ShareTripScreenState extends State<ShareTripScreen> {
               children: [
                 const LiveDot(color: AppColors.errorRed),
                 const SizedBox(width: 5),
-                Text(
+                TrText(
                   'LIVE',
                   style: AppText.semi(12, color: AppColors.redText),
                 ),
@@ -114,7 +116,7 @@ class _ShareTripScreenState extends State<ShareTripScreen> {
       child: AppCard(
         color: AppColors.softMint,
         line: AppColors.emerald,
-        padding: const EdgeInsets.fromLTRB(14, 8, 10, 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 10, 8),
         child: Row(
           children: [
             const LiveDot(size: 20),
@@ -123,8 +125,8 @@ class _ShareTripScreenState extends State<ShareTripScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Sharing is active', style: AppText.semi(15)),
-                  Text(_summary, style: AppText.regular(13)),
+                  TrText('Sharing is active', style: AppText.semi(15)),
+                  TrText(_summary, style: AppText.regular(13)),
                 ],
               ),
             ),
@@ -150,7 +152,7 @@ class _ShareTripScreenState extends State<ShareTripScreen> {
     return AppCard(
       selected: on,
       radius: 18,
-      padding: const EdgeInsets.fromLTRB(10, 9, 14, 9),
+      padding: const EdgeInsetsDirectional.fromSTEB(10, 9, 14, 9),
       onTap: onTap,
       child: Row(
         children: [
@@ -160,8 +162,8 @@ class _ShareTripScreenState extends State<ShareTripScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: AppText.semi(15)),
-                Text(subtitle, style: AppText.regular(13)),
+                TrText(title, style: AppText.semi(15)),
+                TrText(subtitle, style: AppText.regular(13)),
               ],
             ),
           ),

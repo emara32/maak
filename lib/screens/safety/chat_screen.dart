@@ -100,9 +100,9 @@ class _ChatScreenState extends State<ChatScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+              TrText(
                 "MA'AK Support",
-                style: AppText.semi(17, color: AppColors.white),
+                style: AppText.semi(17, color: AppColors.onDark),
               ),
               Row(
                 children: [
@@ -115,7 +115,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     ),
                   ),
                   const SizedBox(width: 6),
-                  Text(
+                  TrText(
                     'Online',
                     style: AppText.medium(13, color: AppColors.onBand),
                   ),
@@ -138,7 +138,7 @@ class _ChatScreenState extends State<ChatScreen> {
         crossAxisAlignment:
             mine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
         children: [
-          Text(
+          TrText(
             mine ? 'You' : "MA'AK Support",
             style: AppText.medium(12.5, color: AppColors.textSoft),
           ),
@@ -165,9 +165,9 @@ class _ChatScreenState extends State<ChatScreen> {
                   ),
                   border: mine
                       ? null
-                      : Border.all(color: const Color(0xFFCFE0DA)),
+                      : Border.all(color: AppColors.border),
                 ),
-                child: Text(
+                child: TrText(
                   message.text,
                   style: AppText.medium(
                     15.5,
@@ -181,7 +181,7 @@ class _ChatScreenState extends State<ChatScreen> {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
+              TrText(
                 message.time,
                 style: AppText.medium(12, color: AppColors.textSoft),
               ),
@@ -193,7 +193,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   color: AppColors.emeraldText,
                 ),
                 const SizedBox(width: 3),
-                Text(
+                TrText(
                   'Read',
                   style: AppText.semi(12, color: AppColors.emeraldText),
                 ),

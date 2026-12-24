@@ -64,7 +64,7 @@ class CompletedScreen extends StatelessWidget {
                   AppIcons.check,
                   size: 28,
                   stroke: 3,
-                  color: AppColors.white,
+                  color: AppColors.onDark,
                 ),
               ),
             ),
@@ -73,14 +73,14 @@ class CompletedScreen extends StatelessWidget {
         const SizedBox(height: 28),
         Semantics(
           header: true,
-          child: Text(
+          child: TrText(
             "You've Arrived!",
             textAlign: TextAlign.center,
             style: AppText.bold(30),
           ),
         ),
         const SizedBox(height: 6),
-        Text(
+        TrText(
           'Your journey has been completed successfully.',
           textAlign: TextAlign.center,
           style: AppText.regular(15),

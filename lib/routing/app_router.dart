@@ -40,11 +40,23 @@ import '../screens/safety/emergency_screen.dart';
 import '../screens/safety/help_screen.dart';
 import '../screens/safety/share_trip_screen.dart';
 import '../screens/safety/trusted_contacts_screen.dart';
+import 'driver_router.dart';
+import 'driver_routes.dart';
 import 'routes.dart';
 
 /// Turns route names into screens.
 abstract final class AppRouter {
   static Route<void> onGenerateRoute(RouteSettings settings) {
+    if (DriverRoutes.sheets.contains(settings.name)) {
+      return PageRouteBuilder<void>(
+        settings: settings,
+        transitionDuration: const Duration(milliseconds: 200),
+        reverseTransitionDuration: const Duration(milliseconds: 150),
+        pageBuilder: (_, __, ___) => screenFor(settings.name),
+        transitionsBuilder: (_, animation, __, child) =>
+            FadeTransition(opacity: animation, child: child),
+      );
+    }
     return MaterialPageRoute<void>(
       settings: settings,
       builder: (_) => screenFor(settings.name),
@@ -95,6 +107,6 @@ abstract final class AppRouter {
         Routes.voice => const VoiceScreen(),
         Routes.comms => const CommsScreen(),
         Routes.matching => const MatchingScreen(),
-        _ => const HomeScreen(),
+        _ => driverScreenFor(route) ?? const HomeScreen(),
       };
 }

@@ -41,7 +41,7 @@ class _TripsScreenState extends State<TripsScreen> {
     ),
     _Trip(
       date: '12 December 2026',
-      pickup: 'Home',
+      pickup: 'Home@@place',
       destination: 'City Stars Mall',
       ride: 'Comfort Ride',
       fare: 'EGP 95',
@@ -107,7 +107,7 @@ class _TripsScreenState extends State<TripsScreen> {
               ),
               const SizedBox(width: 7),
               Expanded(
-                child: Text(
+                child: TrText(
                   trip.date,
                   style: AppText.medium(13.5, color: AppColors.textSoft),
                 ),
@@ -129,7 +129,7 @@ class _TripsScreenState extends State<TripsScreen> {
           Row(
             children: [
               if (trip.ride == null)
-                Expanded(child: Text('No charge', style: AppText.regular(14)))
+                Expanded(child: TrText('No charge', style: AppText.regular(14)))
               else ...[
                 Expanded(
                   child: Align(
@@ -138,7 +138,7 @@ class _TripsScreenState extends State<TripsScreen> {
                   ),
                 ),
                 const SizedBox(width: 6),
-                Text(trip.fare!, style: AppText.semi(16)),
+                TrText(trip.fare!, style: AppText.semi(16)),
               ],
               const SizedBox(width: 10),
               AppButton(

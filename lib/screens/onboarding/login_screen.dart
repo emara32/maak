@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../routing/driver_routes.dart';
+import '../../services/auth_service.dart';
 import '../../widgets/widgets.dart';
 
 /// 04 - Customer login
@@ -26,6 +28,10 @@ class LoginScreen extends StatelessWidget {
       createLabel: 'Create Account',
       onCreate: () => go(context, Routes.register),
       onLogin: () => restartAt(context, Routes.home),
+      onForgot: () => showMessage(
+        context,
+        "We'll email you a link to reset your password.",
+      ),
     );
   }
 }
@@ -53,7 +59,8 @@ class DriverLoginScreen extends StatelessWidget {
       question: "New to MA'AK?",
       createLabel: 'Create Driver Account',
       onCreate: () => go(context, Routes.driverRegister),
-      onLogin: () => showMessage(context, "You're signed in as a driver."),
+      onLogin: () => restartAt(context, DriverRoutes.homeOffline),
+      onForgot: () => go(context, DriverRoutes.forgotPassword),
     );
   }
 }
@@ -73,6 +80,7 @@ class LoginForm extends StatelessWidget {
     required this.createLabel,
     required this.onCreate,
     required this.onLogin,
+    required this.onForgot,
   });
 
   final String art;
@@ -86,6 +94,12 @@ class LoginForm extends StatelessWidget {
   final String createLabel;
   final VoidCallback onCreate;
   final VoidCallback onLogin;
+  final VoidCallback onForgot;
+
+  Future<void> _google() async {
+    await AuthService.signInWithGoogle();
+    onLogin();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -108,9 +122,9 @@ class LoginForm extends StatelessWidget {
       children: [
         AspectRatio(aspectRatio: artRatio, child: Art(art, label: artLabel)),
         const SizedBox(height: 28),
-        Text(title, textAlign: TextAlign.center, style: AppText.bold(28)),
+        TrText(title, textAlign: TextAlign.center, style: AppText.bold(28)),
         const SizedBox(height: 6),
-        Text(
+        TrText(
           subtitle,
           textAlign: TextAlign.center,
           style: AppText.regular(15),
@@ -133,15 +147,92 @@ class LoginForm extends StatelessWidget {
           alignment: AlignmentDirectional.centerEnd,
           child: TextLink(
             'Forgot Password?',
-            onTap: () => showMessage(
-              context,
-              "We'll email you a link to reset your password.",
-            ),
+            onTap: onForgot,
           ),
         ),
         const SizedBox(height: 6),
         AppButton('Login', onTap: onLogin),
+        const SizedBox(height: 16),
+        const _OrLine(),
+        const SizedBox(height: 16),
+        GoogleButton(onTap: _google),
       ],
+    );
+  }
+}
+
+/// "or" between two thin lines.
+class _OrLine extends StatelessWidget {
+  const _OrLine();
+
+  @override
+  Widget build(BuildContext context) {
+    const line = Expanded(child: Divider(height: 1, color: AppColors.border));
+    return Row(
+      children: [
+        line,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          child: TrText('or', style: AppText.medium(14)),
+        ),
+        line,
+      ],
+    );
+  }
+}
+
+/// Signs in with a Google account.
+///
+/// Add Google's own logo as `assets/images/google_logo.png`. Until then the
+/// button shows a plain account icon.
+class GoogleButton extends StatelessWidget {
+  const GoogleButton({super.key, required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      child: Material(
+        color: AppColors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: const BorderSide(color: AppColors.borderStrong, width: 1.5),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 58),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    'assets/images/google_logo.png',
+                    width: 22,
+                    height: 22,
+                    excludeFromSemantics: true,
+                    errorBuilder: (_, __, ___) => const AppIcon(
+                      AppIcons.user,
+                      size: 22,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Flexible(
+                    child: TrText(
+                      'Continue with Google',
+                      style: AppText.semi(17),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -166,7 +257,7 @@ class AccountPrompt extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: 4,
       children: [
-        Text(question, style: AppText.regular(15)),
+        TrText(question, style: AppText.regular(15)),
         TextLink(action, size: 15, onTap: onTap),
       ],
     );

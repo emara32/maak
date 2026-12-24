@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../l10n/tr.dart';
+import '../settings/app_settings.dart';
 import '../theme/app_colors.dart';
 import 'app_icons.dart';
 
@@ -23,6 +25,16 @@ class AppIcon extends StatelessWidget {
   final Color contrast;
   final double stroke;
 
+  /// Icons that point along the reading direction turn around in Arabic.
+  static const _directional = {
+    AppIcons.arrowBack,
+    AppIcons.arrowRight,
+    AppIcons.chevronRight,
+    AppIcons.send,
+    AppIcons.logout,
+    AppIcons.enter,
+  };
+
   static String _hex(Color color) {
     // ignore: deprecated_member_use
     final value = color.value & 0xFFFFFF;
@@ -40,13 +52,15 @@ class AppIcon extends StatelessWidget {
         : 'fill="none" stroke="$main" stroke-width="$stroke" '
             'stroke-linecap="round" stroke-linejoin="round"';
     final box = icon.box;
-    return SvgPicture.string(
+    final drawing = SvgPicture.string(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 $box $box" '
       '$paint>$body</svg>',
       width: size,
       height: size,
       excludeFromSemantics: true,
     );
+    final turned = AppSettings.instance.isArabic && _directional.contains(icon);
+    return turned ? Transform.flip(flipX: true, child: drawing) : drawing;
   }
 }
 
@@ -71,18 +85,51 @@ class Art extends StatelessWidget {
   /// Read by screen readers. Leave it out for decoration.
   final String? label;
 
+  /// Maps have their own Arabic and dark versions.
+  String get _file {
+    if (!name.startsWith('map_')) return name;
+    final language = AppSettings.instance.isArabic ? '_ar' : '';
+    return '$name$language${AppColor.dark ? '_dark' : ''}';
+  }
+
   @override
   Widget build(BuildContext context) {
-    return SvgPicture.asset(
-      'assets/illustrations/$name.svg',
+    final drawing = SvgPicture.asset(
+      'assets/illustrations/$_file.svg',
       width: width,
       height: height,
       fit: fit,
       alignment: alignment,
-      semanticsLabel: label,
+      semanticsLabel: label == null ? null : tr(label!),
       excludeFromSemantics: label == null,
     );
+    if (!AppColor.dark || !_scenes.contains(name)) return drawing;
+    // People and vans have dark outlines, so they stand on a light shape.
+    return DecoratedBox(
+      decoration: const ShapeDecoration(
+        color: AppColors.plate,
+        shape: OvalBorder(),
+      ),
+      child: drawing,
+    );
   }
+
+  static const _scenes = {
+    'caregiver',
+    'comms',
+    'completed',
+    'contacts',
+    'driver_team',
+    'driver_van',
+    'empty_notifications',
+    'empty_places',
+    'finding',
+    'friends',
+    'pay_success',
+    'support',
+    'voice',
+    'welcome',
+  };
 }
 
 /// A soft background shape from `assets/decor`. Use it inside a [Stack].
@@ -108,18 +155,22 @@ class Decor extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Positioned(
+    // In Arabic the page is mirrored, and so are its background shapes.
+    return PositionedDirectional(
       top: top,
-      left: left,
-      right: right,
+      start: left,
+      end: right,
       bottom: bottom,
       child: IgnorePointer(
-        child: SvgPicture.asset(
-          'assets/decor/$name.svg',
-          width: width,
-          height: height,
-          fit: BoxFit.fill,
-          excludeFromSemantics: true,
+        child: Transform.flip(
+          flipX: AppSettings.instance.isArabic,
+          child: SvgPicture.asset(
+            'assets/decor/$name.svg',
+            width: width,
+            height: height,
+            fit: BoxFit.fill,
+            excludeFromSemantics: true,
+          ),
         ),
       ),
     );

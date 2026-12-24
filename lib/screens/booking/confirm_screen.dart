@@ -36,11 +36,11 @@ class ConfirmScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        AppCard(
+        const AppCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Row(
+              Row(
                 children: [
                   Art('ride_van', width: 76, height: 54),
                   SizedBox(width: 14),
@@ -53,8 +53,8 @@ class ConfirmScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
-              const Wrap(
+              SizedBox(height: 10),
+              Wrap(
                 spacing: 6,
                 runSpacing: 6,
                 children: [
@@ -62,11 +62,11 @@ class ConfirmScreen extends StatelessWidget {
                   Pill('Extra Passenger Space', tone: Tone.turquoise),
                 ],
               ),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: 14),
                 child: Divider(height: 1, color: AppColors.border),
               ),
-              const StatsRow([
+              StatsRow([
                 ('Est. Duration', '25 min'),
                 ('Est. Distance', '12 km'),
                 ('Est. Fare', 'EGP 120'),
@@ -90,7 +90,7 @@ class ConfirmScreen extends StatelessWidget {
                   ),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text(
+                    child: TrText(
                       'Your Assistance Preferences',
                       style: AppText.semi(16),
                     ),
@@ -113,7 +113,7 @@ class ConfirmScreen extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         AppCard(
-          padding: const EdgeInsets.fromLTRB(12, 6, 10, 6),
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 10, 6),
           child: Row(
             children: [
               const IconTile(AppIcons.cash, tone: Tone.gold, size: 38),
@@ -121,10 +121,10 @@ class ConfirmScreen extends StatelessWidget {
               Expanded(
                 child: Text.rich(
                   TextSpan(
-                    text: 'Payment Method: ',
+                    text: '${tr('Payment Method')}: ',
                     style: AppText.medium(15),
                     children: [
-                      TextSpan(text: 'Cash', style: AppText.semi(15)),
+                      TextSpan(text: tr('Cash'), style: AppText.semi(15)),
                     ],
                   ),
                 ),

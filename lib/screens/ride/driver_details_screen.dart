@@ -29,11 +29,11 @@ class DriverDetailsScreen extends StatelessWidget {
               Flexible(
                 child: Text.rich(
                   TextSpan(
-                    text: 'Driver arriving in ',
+                    text: '${tr('Driver arriving in')} ',
                     style: AppText.medium(15),
                     children: [
                       TextSpan(
-                        text: '5 minutes',
+                        text: tr('5 minutes'),
                         style: AppText.semi(15, color: AppColors.emeraldText),
                       ),
                       const TextSpan(text: '.'),
@@ -75,7 +75,7 @@ class DriverDetailsScreen extends StatelessWidget {
                   ),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text(
+                    child: TrText(
                       'Your Ride is Ready',
                       style: AppText.semi(16),
                     ),
@@ -137,7 +137,7 @@ class DriverDetailsScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: AppColors.emerald,
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.white, width: 2),
+                        border: Border.all(color: AppColors.onDark, width: 2),
                       ),
                       child: const AppIcon(
                         AppIcons.check,
@@ -158,11 +158,11 @@ class DriverDetailsScreen extends StatelessWidget {
                       spacing: 8,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        Text('Ahmed Mohamed', style: AppText.semi(18)),
+                        TrText('Ahmed Mohamed', style: AppText.semi(18)),
                         const RatingBadge('4.9'),
                       ],
                     ),
-                    Text(
+                    TrText(
                       'Experienced Accessible Ride Driver',
                       style: AppText.regular(13),
                     ),
@@ -204,7 +204,7 @@ class DriverDetailsScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
+                              TrText(
                                 'Plate',
                                 style: AppText.medium(
                                   12,

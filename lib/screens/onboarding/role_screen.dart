@@ -36,7 +36,7 @@ class _RoleScreenState extends State<RoleScreen> {
           ),
           const SizedBox(width: 8),
           Flexible(
-            child: Text(
+            child: TrText(
               'Together, we make every journey possible.',
               style: AppText.medium(14, color: AppColors.textSoft),
             ),
@@ -44,13 +44,13 @@ class _RoleScreenState extends State<RoleScreen> {
         ],
       ),
       children: [
-        Text(
+        TrText(
           "How would you like to use MA'AK?",
           textAlign: TextAlign.center,
           style: AppText.bold(26),
         ),
         const SizedBox(height: 8),
-        Text(
+        TrText(
           'Choose the option that best describes you.',
           textAlign: TextAlign.center,
           style: AppText.regular(15),
@@ -124,8 +124,8 @@ class _RoleCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: AppText.semi(18)),
-                    Text(subtitle, style: AppText.regular(14)),
+                    TrText(title, style: AppText.semi(18)),
+                    TrText(subtitle, style: AppText.regular(14)),
                   ],
                 ),
               ),

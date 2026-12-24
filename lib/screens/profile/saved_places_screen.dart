@@ -55,7 +55,7 @@ class SavedPlacesScreen extends StatelessWidget {
               context,
               AppIcons.home,
               Tone.emerald,
-              'Home',
+              'Home@@place',
               '12 El Nasr Street, Nasr City, Cairo',
             ),
             _mainPlace(
@@ -80,24 +80,24 @@ class SavedPlacesScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(name, style: AppText.semi(15)),
-                      Text(area, style: AppText.regular(12.5)),
+                      TrText(name, style: AppText.semi(15)),
+                      TrText(area, style: AppText.regular(12.5)),
                     ],
                   ),
                 ),
                 CircleButton(
                   AppIcons.edit,
-                  label: 'Edit $name',
+                  label: trf('Edit {0}', [name]),
                   background: Colors.transparent,
                   onTap: () => go(context, Routes.mapSelect),
                 ),
                 CircleButton(
                   AppIcons.more,
-                  label: 'More options for $name',
+                  label: trf('More options for {0}', [name]),
                   background: Colors.transparent,
                   onTap: () => showMessage(
                     context,
-                    '$name: rename or remove this place.',
+                    trf('{0}: rename or remove this place.', [name]),
                   ),
                 ),
               ],
@@ -137,8 +137,8 @@ class SavedPlacesScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          Text(name, style: AppText.semi(17)),
-          Text(address, style: AppText.regular(13)),
+          TrText(name, style: AppText.semi(17)),
+          TrText(address, style: AppText.regular(13)),
         ],
       ),
     );
@@ -167,13 +167,13 @@ class SavedPlacesEmptyScreen extends StatelessWidget {
       children: [
         const Art('empty_places', width: 280, height: 210),
         const SizedBox(height: 8),
-        Text(
+        TrText(
           'No saved places yet',
           textAlign: TextAlign.center,
           style: AppText.bold(22),
         ),
         const SizedBox(height: 6),
-        Text(
+        TrText(
           'Save your favorite destinations for faster booking.',
           textAlign: TextAlign.center,
           style: AppText.regular(15),

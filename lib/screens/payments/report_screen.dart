@@ -40,7 +40,7 @@ class _ReportScreenState extends State<ReportScreen> {
     return AppScreen(
       title: 'Report an Issue',
       children: [
-        Text(
+        TrText(
           "We're here to help. Tell us what happened so we can make your "
           'experience better.',
           style: AppText.regular(15),
@@ -70,7 +70,7 @@ class _ReportScreenState extends State<ReportScreen> {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              Text(
+              TrText(
                 'Optional. JPG, PNG or PDF, up to 10 MB each.',
                 textAlign: TextAlign.center,
                 style: AppText.regular(13),
@@ -154,7 +154,7 @@ class _ReportScreenState extends State<ReportScreen> {
             color: on ? AppColors.emeraldText : AppColors.textSoft,
           ),
           const SizedBox(height: 5),
-          Text(
+          TrText(
             contact.label,
             textAlign: TextAlign.center,
             style: AppText.semi(13.5, height: 1.2),

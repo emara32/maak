@@ -20,7 +20,7 @@ class TripProgressScreen extends StatelessWidget {
           const LiveDot(size: 18),
           const SizedBox(width: 10),
           Expanded(
-            child: Text('Your Trip is in Progress', style: AppText.semi(15.5)),
+            child: TrText('Your Trip is in Progress', style: AppText.semi(15.5)),
           ),
           CircleButton(
             AppIcons.locate,
@@ -42,14 +42,14 @@ class TripProgressScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('On Your Way', style: AppText.semi(20)),
+                    TrText('On Your Way', style: AppText.semi(20)),
                     Text.rich(
                       TextSpan(
-                        text: 'Destination: ',
+                        text: '${tr('Destination')}: ',
                         style: AppText.regular(14.5),
                         children: [
                           TextSpan(
-                            text: 'Cairo University',
+                            text: tr('Cairo University'),
                             style: AppText.semi(14.5),
                           ),
                         ],
@@ -70,8 +70,8 @@ class TripProgressScreen extends StatelessWidget {
           Wrap(
             spacing: 14,
             children: [
-              _figure('15 min', ' remaining', AppColors.emeraldText),
-              _figure('7 km', ' to go', AppColors.text),
+              _figure('15 min', 'remaining', AppColors.emeraldText),
+              _figure('7 km', 'to go', AppColors.text),
             ],
           ),
           const SizedBox(height: 6),
@@ -97,7 +97,7 @@ class TripProgressScreen extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(
+                      child: TrText(
                         'Your Accessibility Preferences Are Active',
                         style: AppText.semi(14),
                       ),
@@ -124,7 +124,7 @@ class TripProgressScreen extends StatelessWidget {
                           ),
                           const SizedBox(width: 6),
                           Flexible(
-                            child: Text(need, style: AppText.medium(13.5)),
+                            child: TrText(need, style: AppText.medium(13.5)),
                           ),
                         ],
                       ),
@@ -167,9 +167,9 @@ class TripProgressScreen extends StatelessWidget {
   Widget _figure(String value, String unit, Color color) {
     return Text.rich(
       TextSpan(
-        text: value,
+        text: tr(value),
         style: AppText.semi(17, color: color),
-        children: [TextSpan(text: unit, style: AppText.regular(14))],
+        children: [TextSpan(text: ' ${tr(unit)}', style: AppText.regular(14))],
       ),
     );
   }
@@ -191,7 +191,7 @@ class _TripBar extends StatelessWidget {
           ),
         );
     return Semantics(
-      label: 'Trip progress',
+      label: tr('Trip progress'),
       value: '${(progress * 100).round()}%',
       child: SizedBox(
         height: 24,

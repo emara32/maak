@@ -33,13 +33,13 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
           ),
         ),
         const SizedBox(height: 20),
-        Text(
+        TrText(
           "Become a MA'AK Driver",
           textAlign: TextAlign.center,
           style: AppText.bold(28),
         ),
         const SizedBox(height: 8),
-        Text(
+        TrText(
           'Join us and make transportation accessible for everyone.',
           textAlign: TextAlign.center,
           style: AppText.regular(15),
@@ -51,7 +51,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
         const _Rule(),
         const StepTitle(2, 'Required Documents'),
         const SizedBox(height: 8),
-        Text(
+        TrText(
           'Clear photos or scans in JPG, PNG or PDF. Your documents are '
           "reviewed privately by the MA'AK safety team.",
           style: AppText.regular(13.5),
@@ -117,7 +117,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Model Year', style: AppText.medium(14)),
+        TrText('Model Year', style: AppText.medium(14)),
         const SizedBox(height: 6),
         Container(
           height: 56,
@@ -125,7 +125,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFFD3E3DE), width: 1.5),
+            border: Border.all(color: AppColors.fieldLine, width: 1.5),
           ),
           child: Row(
             children: [
@@ -140,7 +140,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                   child: DropdownButton<int>(
                     value: _year,
                     isExpanded: true,
-                    hint: Text('Select', style: AppText.medium(16)),
+                    hint: TrText('Select', style: AppText.medium(16)),
                     style: AppText.medium(16),
                     borderRadius: BorderRadius.circular(18),
                     dropdownColor: AppColors.white,
@@ -151,7 +151,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                     ),
                     items: [
                       for (var year = 2026; year >= 2020; year--)
-                        DropdownMenuItem(value: year, child: Text('$year')),
+                        DropdownMenuItem(value: year, child: TrText('$year')),
                     ],
                     onChanged: (year) => setState(() => _year = year),
                   ),
@@ -179,9 +179,9 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: AppText.semi(15)),
+                    TrText(title, style: AppText.semi(15)),
                     if (subtitle != null)
-                      Text(subtitle, style: AppText.regular(12.5)),
+                      TrText(subtitle, style: AppText.regular(12.5)),
                   ],
                 ),
               ),
@@ -212,8 +212,8 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('No file yet', style: AppText.semi(14)),
-                      Text(
+                      TrText('No file yet', style: AppText.semi(14)),
+                      TrText(
                         'Preview appears here',
                         style: AppText.regular(12.5),
                       ),
@@ -261,7 +261,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
           AppIcon(icon, size: 18, color: AppColors.emeraldText),
           const SizedBox(width: 8),
           Flexible(
-            child: Text(
+            child: TrText(
               label,
               style: AppText.semi(14, color: AppColors.emeraldText),
             ),
@@ -282,7 +282,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
             children: [
               Art(art, width: 56, height: 36),
               const SizedBox(height: 8),
-              Text(label, style: AppText.semi(13.5)),
+              TrText(label, style: AppText.semi(13.5)),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -292,7 +292,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                     color: AppColors.emeraldText,
                   ),
                   const SizedBox(width: 5),
-                  Text(
+                  TrText(
                     'Upload',
                     style: AppText.semi(12.5, color: AppColors.emeraldText),
                   ),
@@ -342,7 +342,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                     color: AppColors.emeraldText,
                   ),
                   const SizedBox(height: 6),
-                  Text(label, style: AppText.semi(13.5)),
+                  TrText(label, style: AppText.semi(13.5)),
                 ],
               ),
             ),
@@ -368,7 +368,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
               const IconTile(AppIcons.wheelchair, filled: true),
               const SizedBox(width: 12),
               Expanded(
-                child: Text('Accessibility Commitment', style: AppText.semi(17)),
+                child: TrText('Accessibility Commitment', style: AppText.semi(17)),
               ),
             ],
           ),
@@ -377,7 +377,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
             checked: _committed,
             child: AppCard(
               radius: 18,
-              line: _committed ? AppColors.emerald : const Color(0xFFC4F2E4),
+              line: _committed ? AppColors.emerald : AppColors.mintRing,
               lineWidth: 2,
               onTap: () => setState(() => _committed = !_committed),
               child: Row(
@@ -386,7 +386,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                   SelectMark(on: _committed, size: 28),
                   const SizedBox(width: 14),
                   Expanded(
-                    child: Text(
+                    child: TrText(
                       'My vehicle is equipped and prepared to safely '
                       'accommodate and serve people with disabilities and '
                       'special accessibility needs.',

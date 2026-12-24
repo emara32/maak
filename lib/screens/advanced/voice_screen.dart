@@ -26,7 +26,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
   final _draft = TextEditingController();
   Timer? _timer;
   _Mode _mode = _Mode.listening;
-  String _transcript = '“Book an accessible ride…”';
+  String _transcript = '“${tr('Book an accessible ride')}…”';
 
   @override
   void dispose() {
@@ -49,7 +49,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
 
   void _tapMic() {
     if (_mode == _Mode.listening) {
-      _process('Book an accessible ride');
+      _process(tr('Book an accessible ride'));
       return;
     }
     _timer?.cancel();
@@ -93,14 +93,14 @@ class _VoiceScreenState extends State<VoiceScreen> {
         const SizedBox(height: 12),
         Semantics(
           header: true,
-          child: Text(
+          child: TrText(
             'How Can I Help You?',
             textAlign: TextAlign.center,
             style: AppText.bold(25),
           ),
         ),
         const SizedBox(height: 6),
-        Text(
+        TrText(
           'Use your voice to book rides, find destinations, and manage your '
           'journeys.',
           textAlign: TextAlign.center,
@@ -113,7 +113,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
           color: switch (_mode) {
             _Mode.listening => AppColors.emeraldText,
             _Mode.processing => AppColors.turquoiseText,
-            _Mode.idle => const Color(0xFFC3D6D0),
+            _Mode.idle => AppColors.fieldLine,
           },
           moving: _mode == _Mode.listening,
           flat: _mode == _Mode.idle,
@@ -130,7 +130,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
                 size: 15,
               ),
               const SizedBox(height: 8),
-              Text(
+              TrText(
                 _mode == _Mode.idle
                     ? 'You can also type your request below.'
                     : _transcript,
@@ -151,10 +151,10 @@ class _VoiceScreenState extends State<VoiceScreen> {
           children: [
             for (final command in _commands)
               ChoiceTag(
-                '“$command”',
+                '“${tr(command)}”',
                 icon: AppIcons.mic,
                 onTap: () =>
-                    _process(command.replaceFirst(RegExp(r'\.$'), '')),
+                    _process(tr(command).replaceFirst(RegExp(r'\.$'), '')),
               ),
           ],
         ),
@@ -186,7 +186,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
     final listening = _mode == _Mode.listening;
     return Semantics(
       button: true,
-      label: listening ? 'Stop listening' : 'Start listening',
+      label: tr(listening ? 'Stop listening' : 'Start listening'),
       child: GestureDetector(
         onTap: _tapMic,
         child: Container(
@@ -209,7 +209,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
             child: const AppIcon(
               AppIcons.mic,
               size: 38,
-              color: AppColors.white,
+              color: AppColors.onDark,
             ),
           ),
         ),
@@ -231,11 +231,11 @@ class _VoiceScreenState extends State<VoiceScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                TrText(
                   "MA'AK Assistant",
                   style: AppText.semi(12.5, color: AppColors.emeraldText),
                 ),
-                Text(
+                TrText(
                   'Sure! Where would you like to go?',
                   style: AppText.medium(16.5),
                 ),

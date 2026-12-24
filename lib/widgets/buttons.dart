@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/tr.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'app_icon.dart';
 import 'app_icons.dart';
+import 'tr_text.dart';
 
 enum ButtonKind {
   primary,
@@ -54,11 +56,11 @@ class AppButton extends StatelessWidget {
           AppColors.text,
           AppColors.borderStrong
         ),
-      ButtonKind.danger => (AppColors.emergency, AppColors.white, null),
+      ButtonKind.danger => (AppColors.emergency, AppColors.onDark, null),
       ButtonKind.dangerOutlined => (
           AppColors.white,
           AppColors.redText,
-          const Color(0xFFEFA9AD)
+          AppColors.redLine
         ),
       ButtonKind.mint => (
           AppColors.softMint,
@@ -68,7 +70,7 @@ class AppButton extends StatelessWidget {
       ButtonKind.turquoise => (
           AppColors.turquoiseTint,
           AppColors.turquoiseText,
-          const Color(0xFFB9E3E7)
+          AppColors.turquoiseLine
         ),
       ButtonKind.neutral => (AppColors.neutral, AppColors.text, AppColors.border),
       ButtonKind.text => (Colors.transparent, AppColors.text, null),
@@ -90,7 +92,7 @@ class AppButton extends StatelessWidget {
         children: [
           if (icon != null) AppIcon(icon!, size: 20, color: ink),
           const SizedBox(height: 3),
-          Text(label, style: style, textAlign: TextAlign.center),
+          TrText(label, style: style, textAlign: TextAlign.center),
         ],
       );
     } else {
@@ -103,7 +105,7 @@ class AppButton extends StatelessWidget {
             const SizedBox(width: 10),
           ],
           Flexible(
-            child: Text(label, style: style, textAlign: TextAlign.center),
+            child: TrText(label, style: style, textAlign: TextAlign.center),
           ),
           if (trailing != null) ...[
             const SizedBox(width: 10),
@@ -177,7 +179,7 @@ class CircleButton extends StatelessWidget {
     this.badge = false,
   })  : size = 48,
         background = const Color(0x24FFFFFF),
-        color = AppColors.white,
+        color = AppColors.onDark,
         line = const Color(0x47FFFFFF),
         shadow = false,
         radius = null;
@@ -200,7 +202,7 @@ class CircleButton extends StatelessWidget {
     final corners = BorderRadius.circular(radius ?? size / 2);
     return Semantics(
       button: true,
-      label: label,
+      label: tr(label),
       child: SizedBox(
         width: size,
         height: size,
@@ -291,7 +293,7 @@ class TextLink extends StatelessWidget {
             child: Center(
               widthFactor: 1,
               heightFactor: 1,
-              child: Text(label, style: AppText.semi(size, color: color)),
+              child: TrText(label, style: AppText.semi(size, color: color)),
             ),
           ),
         ),

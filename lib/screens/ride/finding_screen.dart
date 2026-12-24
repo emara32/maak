@@ -42,7 +42,7 @@ class FindingScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  Text(
+                  TrText(
                     'Searching for Drivers...',
                     style: AppText.semi(16, color: AppColors.emeraldText),
                   ),
@@ -71,14 +71,14 @@ class FindingScreen extends StatelessWidget {
         const SizedBox(height: 32),
         Semantics(
           header: true,
-          child: Text(
+          child: TrText(
             'Looking for an accessible vehicle near you...',
             textAlign: TextAlign.center,
             style: AppText.semi(20),
           ),
         ),
         const SizedBox(height: 6),
-        Text(
+        TrText(
           "We're matching your ride with a driver who can meet your "
           'requirements.',
           textAlign: TextAlign.center,

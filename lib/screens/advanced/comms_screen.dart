@@ -104,9 +104,9 @@ class _CommsScreenState extends State<CommsScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              Text("Let's Communicate Easily", style: AppText.bold(20)),
+              TrText("Let's Communicate Easily", style: AppText.bold(20)),
               const SizedBox(height: 4),
-              Text(
+              TrText(
                 'Choose the communication method that works best for you and '
                 'your driver.',
                 style: AppText.regular(14.5),
@@ -129,9 +129,9 @@ class _CommsScreenState extends State<CommsScreen> {
         const SizedBox(height: 20),
         Semantics(
           header: true,
-          child: Text('Quick Messages', style: AppText.semi(16)),
+          child: TrText('Quick Messages', style: AppText.semi(16)),
         ),
-        Text(
+        TrText(
           'Tap a message to send it to your driver.',
           style: AppText.regular(13.5),
         ),
@@ -150,7 +150,7 @@ class _CommsScreenState extends State<CommsScreen> {
                   children: [
                     IconTile(icon, tone: tone),
                     const SizedBox(height: 10),
-                    Text(text, style: AppText.semi(14.5)),
+                    TrText(text, style: AppText.semi(14.5)),
                   ],
                 ),
               ),
@@ -182,8 +182,8 @@ class _CommsScreenState extends State<CommsScreen> {
             padding: const EdgeInsets.only(top: 10),
             child: Semantics(
               liveRegion: true,
-              child: Text(
-                '✓ Sent to your driver: “$_sent”',
+              child: TrText(
+                trf('✓ Sent to your driver: “{0}”', [_sent!]),
                 style: AppText.semi(14, color: AppColors.emeraldText),
               ),
             ),

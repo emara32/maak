@@ -20,9 +20,9 @@ class _MatchingScreenState extends State<MatchingScreen> {
       title: 'Find Your Perfect Ride',
       actions: const [IconTile(AppIcons.sparkle, tone: Tone.turquoise)],
       children: [
-        Text('Matching Your Accessibility Needs', style: AppText.bold(20)),
+        TrText('Matching Your Accessibility Needs', style: AppText.bold(20)),
         const SizedBox(height: 4),
-        Text(
+        TrText(
           "We're finding a vehicle that meets your mobility and assistance "
           'preferences.',
           style: AppText.regular(14.5),
@@ -36,7 +36,7 @@ class _MatchingScreenState extends State<MatchingScreen> {
           spacing: 10,
           runSpacing: 4,
           children: [
-            Text('Matching Vehicles', style: AppText.semi(16)),
+            TrText('Matching Vehicles', style: AppText.semi(16)),
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -46,7 +46,7 @@ class _MatchingScreenState extends State<MatchingScreen> {
                   color: AppColors.emeraldText,
                 ),
                 const SizedBox(width: 5),
-                Text(
+                TrText(
                   "Features verified by MA'AK",
                   style: AppText.medium(12.5, color: AppColors.emeraldText),
                 ),
@@ -143,7 +143,7 @@ class _MatchingScreenState extends State<MatchingScreen> {
           Row(
             children: [
               Expanded(
-                child: Text('Your Requirements', style: AppText.semi(15.5)),
+                child: TrText('Your Requirements', style: AppText.semi(15.5)),
               ),
               ChoiceTag(
                 'Edit Preferences',
@@ -207,8 +207,8 @@ class _MatchingScreenState extends State<MatchingScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(name, style: AppText.semi(17)),
-          Text(detail, style: AppText.regular(13)),
+          TrText(name, style: AppText.semi(17)),
+          TrText(detail, style: AppText.regular(13)),
         ],
       ),
     );
@@ -225,7 +225,7 @@ class _MatchingScreenState extends State<MatchingScreen> {
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
         children: [
-          Expanded(child: Text(name, style: AppText.medium(14))),
+          Expanded(child: TrText(name, style: AppText.medium(14))),
           AppIcon(
             missing
                 ? AppIcons.crossCircle
@@ -237,7 +237,7 @@ class _MatchingScreenState extends State<MatchingScreen> {
             contrast: swapped ? AppColors.deepTeal : AppColors.white,
           ),
           const SizedBox(width: 6),
-          Text(value, style: AppText.semi(14, color: color)),
+          TrText(value, style: AppText.semi(14, color: color)),
         ],
       ),
     );
@@ -280,9 +280,9 @@ class _MatchingScreenState extends State<MatchingScreen> {
           const SizedBox(height: 10),
           Row(
             children: [
-              Expanded(child: Text('Compatibility', style: AppText.medium(13))),
-              Text(
-                '$percent% · $verdict',
+              Expanded(child: TrText('Compatibility', style: AppText.medium(13))),
+              TrText(
+                '$percent% · ${tr(verdict)}',
                 style: AppText.semi(16, color: tone.ink),
               ),
             ],
@@ -298,7 +298,7 @@ class _MatchingScreenState extends State<MatchingScreen> {
             ),
           ),
           const SizedBox(height: 8),
-          Text(note, style: AppText.regular(13)),
+          TrText(note, style: AppText.regular(13)),
         ],
       ),
     );
@@ -346,12 +346,12 @@ class _MatchingScreenState extends State<MatchingScreen> {
                 const AppIcon(AppIcons.ban, size: 18, color: AppColors.redText),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(
+                  child: TrText(
                     'Not Suitable',
                     style: AppText.semi(15, color: AppColors.redText),
                   ),
                 ),
-                Text(
+                TrText(
                   'No wheelchair access',
                   style: AppText.medium(12.5, color: AppColors.redText),
                 ),

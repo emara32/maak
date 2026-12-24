@@ -83,7 +83,7 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        Text(
+        TrText(
           'Ahmed Mohamed',
           textAlign: TextAlign.center,
           style: AppText.semi(21),

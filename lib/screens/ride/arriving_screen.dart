@@ -30,7 +30,7 @@ class ArrivingScreen extends StatelessWidget {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => go(context, Routes.tracking),
-                child: Text(
+                child: TrText(
                   'Your Driver is on the Way',
                   style: AppText.semi(17),
                 ),
@@ -58,17 +58,17 @@ class ArrivingScreen extends StatelessWidget {
         children: [
           Text.rich(
             TextSpan(
-              text: 'Arriving in ',
+              text: '${tr('Arriving in')} ',
               style: AppText.bold(23),
               children: [
                 TextSpan(
-                  text: '3 Minutes',
+                  text: tr('3 Minutes'),
                   style: AppText.bold(23, color: AppColors.emeraldText),
                 ),
               ],
             ),
           ),
-          Text(
+          TrText(
             'Your driver is approaching your pickup location.',
             style: AppText.regular(14.5),
           ),
@@ -85,11 +85,11 @@ class ArrivingScreen extends StatelessWidget {
                       spacing: 8,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        Text('Ahmed Mohamed', style: AppText.semi(16)),
+                        TrText('Ahmed Mohamed', style: AppText.semi(16)),
                         const RatingBadge('4.9'),
                       ],
                     ),
-                    Text('Toyota Hiace – White', style: AppText.regular(13.5)),
+                    TrText('Toyota Hiace – White', style: AppText.regular(13.5)),
                   ],
                 ),
               ),
@@ -149,7 +149,7 @@ class ArrivingScreen extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(
+                  child: TrText(
                     'Your driver has been notified of your accessibility '
                     'requirements.',
                     style: AppText.medium(14),

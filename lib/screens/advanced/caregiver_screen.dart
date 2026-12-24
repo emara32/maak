@@ -22,7 +22,7 @@ class CaregiverScreen extends StatelessWidget {
         ),
         Semantics(
           button: true,
-          label: 'Your caregiver profile, Sara',
+          label: tr('Your caregiver profile, Sara'),
           child: GestureDetector(
             onTap: () => goToTab(context, Routes.profile),
             child: Avatar(
@@ -68,7 +68,7 @@ class CaregiverScreen extends StatelessWidget {
 
   Widget _welcome() {
     return Container(
-      padding: const EdgeInsets.fromLTRB(18, 10, 10, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(18, 10, 10, 0),
       decoration: BoxDecoration(
         color: AppColors.softMint,
         borderRadius: BorderRadius.circular(22),
@@ -79,9 +79,9 @@ class CaregiverScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Hello, Sara', style: AppText.bold(23)),
+                TrText('Hello, Sara', style: AppText.bold(23)),
                 const SizedBox(height: 4),
-                Text(
+                TrText(
                   "Manage and support your loved one's journeys.",
                   style: AppText.regular(14),
                 ),
@@ -97,7 +97,7 @@ class CaregiverScreen extends StatelessWidget {
   Widget _passenger(BuildContext context) {
     return AppCard(
       radius: 22,
-      line: const Color(0xFFB9E3E7),
+      line: AppColors.turquoiseLine,
       lineWidth: 1.5,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -121,7 +121,7 @@ class CaregiverScreen extends StatelessWidget {
                       size: 11,
                     ),
                     const SizedBox(height: 4),
-                    Text('Ahmed Mohamed', style: AppText.semi(17)),
+                    TrText('Ahmed Mohamed', style: AppText.semi(17)),
                   ],
                 ),
               ),
@@ -153,7 +153,7 @@ class CaregiverScreen extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Flexible(
-                  child: Text('Wheelchair Assistance', style: AppText.semi(14)),
+                  child: TrText('Wheelchair Assistance', style: AppText.semi(14)),
                 ),
               ],
             ),
@@ -178,7 +178,7 @@ class CaregiverScreen extends StatelessWidget {
                     const AppIcon(AppIcons.lock, size: 13),
                     const SizedBox(width: 6),
                     Expanded(
-                      child: Text(
+                      child: TrText(
                         'ACCESS AHMED HAS SHARED WITH YOU',
                         style: AppText.semi(11.5),
                       ),
@@ -237,8 +237,8 @@ class CaregiverScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Book a Ride', style: AppText.semi(17)),
-                Text(
+                TrText('Book a Ride', style: AppText.semi(17)),
+                TrText(
                   'Arrange a journey for your loved one.',
                   style: AppText.regular(13.5),
                 ),
@@ -271,9 +271,9 @@ class CaregiverScreen extends StatelessWidget {
         children: [
           IconTile(icon, tone: tone, size: 46, radius: 14),
           const SizedBox(height: 10),
-          Text(title, style: AppText.semi(16)),
+          TrText(title, style: AppText.semi(16)),
           const SizedBox(height: 6),
-          Text(subtitle, style: AppText.regular(13)),
+          TrText(subtitle, style: AppText.regular(13)),
         ],
       ),
     );
@@ -295,7 +295,7 @@ class CaregiverScreen extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               Expanded(
-                child: Text(
+                child: TrText(
                   "Ahmed's trip · Shared with you",
                   style: AppText.semi(13, color: AppColors.turquoiseText),
                 ),
@@ -337,8 +337,8 @@ class CaregiverScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("Ahmed's trusted contacts", style: AppText.semi(15)),
-                Text(
+                TrText("Ahmed's trusted contacts", style: AppText.semi(15)),
+                TrText(
                   'You and 2 others are alerted in an emergency.',
                   style: AppText.regular(13),
                 ),
@@ -350,7 +350,7 @@ class CaregiverScreen extends StatelessWidget {
             AppIcons.phone,
             label: 'View emergency contacts',
             background: AppColors.emergency,
-            color: AppColors.white,
+            color: AppColors.onDark,
             onTap: () => go(context, Routes.trustedContacts),
           ),
         ],

@@ -6,6 +6,7 @@ import 'app_icon.dart';
 import 'app_icons.dart';
 import 'cards.dart';
 import 'selection.dart';
+import 'tr_text.dart';
 
 /// White card holding rows with a thin line between them.
 class RowGroup extends StatelessWidget {
@@ -68,7 +69,7 @@ class SettingRow extends StatelessWidget {
               Expanded(child: _Titles(title, subtitle)),
               if (value != null) ...[
                 const SizedBox(width: 8),
-                Text(value!, style: AppText.regular(14)),
+                TrText(value!, style: AppText.regular(14)),
               ],
               const SizedBox(width: 10),
               const Chevron(),
@@ -102,7 +103,7 @@ class SwitchRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 14, 14, 12),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 14, 14, 12),
       child: Row(
         children: [
           IconTile(icon, tone: tone),
@@ -128,8 +129,8 @@ class _Titles extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(title, style: AppText.semi(15)),
-        if (subtitle != null) Text(subtitle!, style: AppText.regular(13)),
+        TrText(title, style: AppText.semi(15)),
+        if (subtitle != null) TrText(subtitle!, style: AppText.regular(13)),
       ],
     );
   }

@@ -53,7 +53,7 @@ class PaySuccessScreen extends StatelessWidget {
                   AppIcons.check,
                   size: 52,
                   stroke: 2.6,
-                  color: AppColors.white,
+                  color: AppColors.onDark,
                 ),
               ),
             ),
@@ -62,14 +62,14 @@ class PaySuccessScreen extends StatelessWidget {
         const SizedBox(height: 32),
         Semantics(
           header: true,
-          child: Text(
+          child: TrText(
             'Payment Successful',
             textAlign: TextAlign.center,
             style: AppText.bold(28),
           ),
         ),
         const SizedBox(height: 6),
-        Text(
+        TrText(
           'Your payment has been completed successfully.',
           textAlign: TextAlign.center,
           style: AppText.regular(15),
@@ -81,8 +81,8 @@ class PaySuccessScreen extends StatelessWidget {
           padding: const EdgeInsets.all(18),
           child: Column(
             children: [
-              Text('Amount', style: AppText.medium(14)),
-              Text('EGP 120.00', style: AppText.bold(33)),
+              TrText('Amount', style: AppText.medium(14)),
+              TrText('EGP 120.00', style: AppText.bold(33)),
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 10),
                 child: Divider(height: 1, color: AppColors.borderStrong),

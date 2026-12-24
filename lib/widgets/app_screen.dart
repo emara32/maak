@@ -7,6 +7,7 @@ import '../theme/app_theme.dart';
 import 'app_icon.dart';
 import 'app_icons.dart';
 import 'buttons.dart';
+import 'tr_text.dart';
 
 /// Dark teal header that runs under the status bar.
 class HeaderBand extends StatelessWidget {
@@ -60,11 +61,15 @@ class HeaderRow extends StatelessWidget {
     this.backIcon = AppIcons.arrowBack,
     this.leading,
     this.actions = const [],
+    this.onBack,
   });
 
   final String title;
   final String? subtitle;
   final bool showBack;
+
+  /// Replaces the normal way back.
+  final VoidCallback? onBack;
   final AppIconData backIcon;
   final Widget? leading;
   final List<Widget> actions;
@@ -79,7 +84,7 @@ class HeaderRow extends StatelessWidget {
             CircleButton.onBand(
               backIcon,
               label: 'Back',
-              onTap: () => goBack(context),
+              onTap: onBack ?? () => goBack(context),
             ),
             const SizedBox(width: 12),
           ],
@@ -94,7 +99,7 @@ class HeaderRow extends StatelessWidget {
                   child: _titleText(),
                 ),
                 if (subtitle != null)
-                  Text(
+                  TrText(
                     subtitle!,
                     style: AppText.regular(13, color: AppColors.onBand),
                   ),
@@ -108,7 +113,7 @@ class HeaderRow extends StatelessWidget {
   }
 
   Widget _titleText() {
-    final text = Text(title, style: AppText.bold(21, color: AppColors.white));
+    final text = TrText(title, style: AppText.bold(21, color: AppColors.onDark));
     if (title.contains(' ')) return text;
     // A single long word shrinks on narrow phones and never breaks.
     return FittedBox(fit: BoxFit.scaleDown, child: text);
@@ -345,11 +350,11 @@ class AppTabBar extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 4),
-              Text(
+              TrText(
                 label,
                 maxLines: 1,
                 style: on
-                    ? AppText.semi(12, color: AppColors.darkTeal)
+                    ? AppText.semi(12, color: AppColors.tealInk)
                     : AppText.medium(12, color: AppColors.textSoft),
               ),
             ],
@@ -379,7 +384,7 @@ class OpenScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final safe = MediaQuery.paddingOf(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: AppTheme.pageOverlay,
       child: Scaffold(
         body: Stack(
           children: [
@@ -432,9 +437,9 @@ void showMessage(BuildContext context, String text) {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
+              child: TrText(
                 text,
-                style: AppText.medium(14, color: AppColors.white),
+                style: AppText.medium(14, color: AppColors.onDark),
               ),
             ),
           ],

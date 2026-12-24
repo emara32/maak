@@ -22,6 +22,9 @@ abstract final class AppIcons {
   static const ban = AppIconData(
     '<circle cx="12" cy="12" r="9"/><path d="M6 18L18 6"/>',
   );
+  static const bank = AppIconData(
+    '<path d="M4 9.5L12 4l8 5.5Z"/><path d="M6 10v7M10 10v7M14 10v7M18 10v7M4 20h16"/>',
+  );
   static const bell = AppIconData(
     '<path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10Z"/><path d="M10 19.5a2 2 0 0 0 4 0"/>',
   );
@@ -91,8 +94,14 @@ abstract final class AppIcons {
   static const contrast = AppIconData(
     '<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/>',
   );
+  static const crash = AppIconData(
+    '<path d="M4 16l1.5-5h9l3 5v3H4Z"/><path d="M16 7l3-3M18.5 9.5L21 9M14.5 6V3"/>',
+  );
   static const crossCircle = AppIconData(
     '<circle cx="12" cy="12" r="10" fill="C"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" fill="none" stroke="W" stroke-width="2.6" stroke-linecap="round"/>', filled: true,
+  );
+  static const doc = AppIconData(
+    '<path d="M7 3.5h7l4 4V20.5H7Z"/><path d="M14 3.5v4h4M10 12h5M10 16h5"/>',
   );
   static const door = AppIconData(
     '<path d="M4 21h16M7 21V4h10v17M14 12.5h.01"/>',
@@ -132,6 +141,9 @@ abstract final class AppIcons {
   );
   static const filter = AppIconData(
     '<path d="M4 6h16M7 12h10M10 18h4"/>',
+  );
+  static const flash = AppIconData(
+    '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6Z"/>',
   );
   static const gauge = AppIconData(
     '<path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13l4-4"/>',
@@ -178,6 +190,9 @@ abstract final class AppIcons {
   static const info = AppIconData(
     '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
   );
+  static const key = AppIconData(
+    '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/>',
+  );
   static const keyboard = AppIconData(
     '<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7.5 14h9"/>',
   );
@@ -208,6 +223,9 @@ abstract final class AppIcons {
   static const map = AppIconData(
     '<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5Z"/><path d="M9 4v13.5M15 6.5V20"/>',
   );
+  static const megaphone = AppIconData(
+    '<path d="M4 10v4h3l8 4V6l-8 4Z"/><path d="M18 10a3 3 0 0 1 0 4"/>',
+  );
   static const message = AppIconData(
     '<path d="M4 5h16v11H9l-5 4ZM8 9h8M8 12h5"/>',
   );
@@ -223,6 +241,9 @@ abstract final class AppIcons {
   static const minusText = AppIconData(
     '<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM8 11h8"/>',
   );
+  static const moon = AppIconData(
+    '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>',
+  );
   static const more = AppIconData(
     '<circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/>', filled: true,
   );
@@ -232,8 +253,14 @@ abstract final class AppIcons {
   static const palette = AppIconData(
     '<path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.8-.9 1.5-1.9-.3-1.1.5-2.1 1.6-2.1H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
   );
+  static const pause = AppIconData(
+    '<circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/>',
+  );
   static const people = AppIconData(
     '<circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3 2.8-5 5.5-5s4.8 2 5.5 5M16 5.5a3 3 0 0 1 0 5.5M17.5 14c1.8.6 3 2.4 3.5 5"/>',
+  );
+  static const percent = AppIconData(
+    '<path d="M18 6L6 18"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/>',
   );
   static const phone = AppIconData(
     '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
@@ -274,6 +301,9 @@ abstract final class AppIcons {
   static const plusCircle = AppIconData(
     '<path d="M12 8v8M8 12h8M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/>',
   );
+  static const power = AppIconData(
+    '<path d="M12 3.5v8"/><path d="M7 6.5a7.5 7.5 0 1 0 10 0"/>',
+  );
   static const pulse = AppIconData(
     '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
   );
@@ -288,6 +318,9 @@ abstract final class AppIcons {
   );
   static const receipt = AppIconData(
     '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z"/><path d="M9 8h6M9 12h6"/>',
+  );
+  static const refresh = AppIconData(
+    '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L20 9"/><path d="M20 4.5V9h-4.5"/>',
   );
   static const route = AppIconData(
     '<path d="M6 19a2 2 0 1 0 0-.01M18 7a2 2 0 1 0 0-.01M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
@@ -331,6 +364,9 @@ abstract final class AppIcons {
   static const starSolid = AppIconData(
     '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8Z"/>', filled: true,
   );
+  static const strap = AppIconData(
+    '<path d="M6 4l12 16M18 4L6 20"/><rect x="9" y="9" width="6" height="6" rx="1.5"/>',
+  );
   static const sun = AppIconData(
     '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
   );
@@ -346,8 +382,20 @@ abstract final class AppIcons {
   static const timer = AppIconData(
     '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/>',
   );
+  static const tool = AppIconData(
+    '<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5L15 12l-3-3Z"/>',
+  );
   static const touch = AppIconData(
     '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l5 1.2a2 2 0 0 1 1.5 2.3l-.9 4.5a3 3 0 0 1-3 2.5H11a3 3 0 0 1-2.4-1.2L5.5 15a1.5 1.5 0 0 1 2.3-1.9L9 14.5"/>',
+  );
+  static const trash = AppIconData(
+    '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5"/>',
+  );
+  static const trend = AppIconData(
+    '<path d="M4 17l5.5-5.5 4 4L20 9"/><path d="M15 8.5h5v5"/>',
+  );
+  static const turnRight = AppIconData(
+    '<path d="M7 20v-7a4 4 0 0 1 4-4h8"/><path d="M15 5l4 4-4 4"/>',
   );
   static const upload = AppIconData(
     '<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
@@ -367,6 +415,9 @@ abstract final class AppIcons {
   static const verified = AppIconData(
     '<path d="M12 2.5l2.4 1.7 2.9-.2.9 2.8 2.4 1.7-.9 2.8.9 2.8-2.4 1.7-.9 2.8-2.9-.2L12 21.5l-2.4-1.7-2.9.2-.9-2.8-2.4-1.7.9-2.8-.9-2.8 2.4-1.7.9-2.8 2.9.2Z" fill="C"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="W" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>', filled: true,
   );
+  static const vibrate = AppIconData(
+    '<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 9v6M19.5 9v6"/>',
+  );
   static const volume = AppIconData(
     '<path d="M4 9h4l5-4v14l-5-4H4ZM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
   );
@@ -378,6 +429,9 @@ abstract final class AppIcons {
   );
   static const wheelchair = AppIconData(
     '<path d="M11 3.5a1.5 1.5 0 1 0 0 .01M11 7v6h5l2 5M11 10h4M8.5 10.5A5 5 0 1 0 15 17"/>',
+  );
+  static const wifiOff = AppIconData(
+    '<path d="M4 4l16 16M8.5 16a5 5 0 0 1 7 0M5.5 12.5a9.5 9.5 0 0 1 4-2.3M14 10a9.5 9.5 0 0 1 4.5 2.5M3 9a14 14 0 0 1 4-2.5M11 5.5a14 14 0 0 1 10 3.5"/><path d="M12 19.5v.01"/>',
   );
   static const work = AppIconData(
     '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2M3 12.5h18"/>',

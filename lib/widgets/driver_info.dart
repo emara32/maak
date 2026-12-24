@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../l10n/tr.dart';
 import '../routing/routes.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -9,6 +10,7 @@ import 'app_icons.dart';
 import 'app_screen.dart';
 import 'buttons.dart';
 import 'cards.dart';
+import 'tr_text.dart';
 
 /// Shown until the app is connected to a phone or calling service.
 void callDriver(BuildContext context) =>
@@ -31,7 +33,7 @@ class DriverContactRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Ahmed Mohamed', style: AppText.semi(15)),
+              TrText('Ahmed Mohamed', style: AppText.semi(15)),
               Row(
                 children: [
                   if (rating != null) ...[
@@ -43,7 +45,7 @@ class DriverContactRow extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text('$rating · ', style: AppText.semi(12.5)),
                   ],
-                  Flexible(child: Text(detail, style: AppText.regular(12.5))),
+                  Flexible(child: TrText(detail, style: AppText.regular(12.5))),
                 ],
               ),
             ],
@@ -91,7 +93,7 @@ class MapPage extends StatelessWidget {
     final size = MediaQuery.sizeOf(context);
     final top = MediaQuery.paddingOf(context).top;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: AppTheme.pageOverlay,
       child: Scaffold(
         backgroundColor: AppColors.mapLand,
         body: Stack(
@@ -146,7 +148,7 @@ class MapSheet extends StatelessWidget {
           width: 44,
           height: 5,
           decoration: BoxDecoration(
-            color: const Color(0xFFC3D6D0),
+            color: AppColors.fieldLine,
             borderRadius: BorderRadius.circular(3),
           ),
         ),
@@ -168,7 +170,7 @@ class MapSheet extends StatelessWidget {
           else
             Semantics(
               button: true,
-              label: handleLabel,
+              label: tr(handleLabel ?? ''),
               child: InkWell(onTap: onHandleTap, child: handle),
             ),
           Flexible(
@@ -320,7 +322,7 @@ class TripFacts extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text(title, style: AppText.semi(15.5))),
+              Expanded(child: TrText(title, style: AppText.semi(15.5))),
               const Pill('Trip in Progress', dot: true, size: 13),
             ],
           ),

@@ -12,25 +12,19 @@ class LanguageScreen extends StatefulWidget {
 
 class _LanguageScreenState extends State<LanguageScreen> {
   static const _languages = [
-    ('EN', 'English', 'Default'),
-    ('AR', 'العربية', 'Arabic'),
-    ('FR', 'Français', 'French'),
-    ('ES', 'Español', 'Spanish'),
+    ('ar', 'العربية', 'Arabic'),
+    ('en', 'English', 'English'),
   ];
 
-  String _selected = 'EN';
-  String _query = '';
+  String _selected = AppSettings.instance.language;
+
+  void _apply() {
+    goBack(context);
+    AppSettings.instance.setLanguage(_selected);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final query = _query.trim().toLowerCase();
-    final shown = [
-      for (final language in _languages)
-        if ('${language.$1} ${language.$2} ${language.$3}'
-            .toLowerCase()
-            .contains(query))
-          language,
-    ];
     return AppScreen(
       title: 'Language',
       decor: const Decor(
@@ -40,31 +34,17 @@ class _LanguageScreenState extends State<LanguageScreen> {
         bottom: 90,
         right: -90,
       ),
-      footer: AppButton('Apply Language', onTap: () => goBack(context)),
+      footer: AppButton('Apply Language', onTap: _apply),
       children: [
-        Text(
+        TrText(
           "Choose your preferred language for using MA'AK.",
           style: AppText.regular(15),
         ),
         const SizedBox(height: 16),
-        SearchField(
-          hint: 'Search languages',
-          onChanged: (value) => setState(() => _query = value),
-        ),
-        const SizedBox(height: 16),
-        for (final (code, name, english) in shown) ...[
+        for (final (code, name, english) in _languages) ...[
           _card(code, name, english),
           const SizedBox(height: 10),
         ],
-        if (shown.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 24),
-            child: Text(
-              'No languages match your search.',
-              textAlign: TextAlign.center,
-              style: AppText.regular(15),
-            ),
-          ),
         const SizedBox(height: 6),
         const InfoNote(
           'Your selected language will be used throughout the application.',
@@ -90,7 +70,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
               borderRadius: BorderRadius.circular(13),
             ),
             child: Text(
-              code,
+              code.toUpperCase(),
               style: AppText.semi(
                 13,
                 color: on ? AppColors.deepTeal : AppColors.text,
@@ -103,7 +83,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(name, style: AppText.semi(17)),
-                Text(english, style: AppText.regular(13)),
+                TrText(english, style: AppText.regular(13)),
               ],
             ),
           ),

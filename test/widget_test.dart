@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:maak/main.dart';
 import 'package:maak/routing/app_router.dart';
+import 'package:maak/routing/driver_routes.dart';
 import 'package:maak/routing/routes.dart';
 import 'package:maak/screens/onboarding/welcome_screen.dart';
+import 'package:maak/settings/app_settings.dart';
 
-const _routes = [
+const _passengerRoutes = [
   Routes.splash,
   Routes.welcome,
   Routes.role,
@@ -53,6 +56,8 @@ const _routes = [
   Routes.matching,
 ];
 
+const _routes = [..._passengerRoutes, ...DriverRoutes.all];
+
 void main() {
   // Without the real fonts, tests use wide square letters that overflow.
   setUpAll(() async {
@@ -65,6 +70,11 @@ void main() {
     }
   });
 
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    AppSettings.instance.reset();
+  });
+
   void usePhone(WidgetTester tester, Size size) {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -73,26 +83,67 @@ void main() {
   }
 
   test('every screen has its own route', () {
-    expect(_routes.toSet().length, 43);
+    expect(_routes.toSet().length, 43 + 131);
     final screens = {
       for (final route in _routes) AppRouter.screenFor(route).runtimeType,
     };
-    expect(screens.length, 43);
+    expect(screens.length, 43 + 131);
   });
 
-  // The design size, and a small phone.
-  for (final size in const [Size(440, 956), Size(360, 720)]) {
-    for (final route in _routes) {
-      testWidgets('$route fits ${size.width.round()} wide', (tester) async {
-        usePhone(tester, size);
-        await tester.pumpWidget(MaakApp(initialRoute: route));
-        await tester.pump(const Duration(milliseconds: 300));
-        expect(tester.takeException(), isNull);
+  // The design size and a small phone, in both languages and appearances.
+  for (final (size, language, mode) in const [
+    (Size(440, 956), 'en', ThemeMode.light),
+    (Size(440, 956), 'ar', ThemeMode.dark),
+    (Size(360, 720), 'en', ThemeMode.dark),
+    (Size(360, 720), 'ar', ThemeMode.light),
+  ]) {
+    group('${size.width.round()} wide, $language, ${mode.name}:', () {
+      for (final route in _routes) {
+        testWidgets('$route fits', (tester) async {
+          usePhone(tester, size);
+          AppSettings.instance.reset(language: language, mode: mode);
+          await tester.pumpWidget(MaakApp(initialRoute: route));
+          await tester.pump(const Duration(milliseconds: 300));
+          expect(tester.takeException(), isNull);
 
-        // Remove the screen, so that its timers and animations stop.
-        await tester.pumpWidget(const SizedBox());
-      });
-    }
+          // Remove the screen, so that its timers and animations stop.
+          await tester.pumpWidget(const SizedBox());
+        });
+      }
+    });
+  }
+
+  testWidgets('the welcome page switches between Arabic and English',
+      (tester) async {
+    usePhone(tester, const Size(440, 956));
+    await tester.pumpWidget(const MaakApp(initialRoute: Routes.welcome));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Get Started'), findsOneWidget);
+
+    await tester.tap(find.text('عربي'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(AppSettings.instance.isArabic, isTrue);
+    expect(find.byType(WelcomeScreen), findsOneWidget);
+    expect(find.text('Get Started'), findsNothing);
+
+    await tester.tap(find.text('English'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Get Started'), findsOneWidget);
+  });
+
+  for (final route in const [Routes.login, Routes.driverLogin]) {
+    testWidgets('$route offers Google sign-in in both languages',
+        (tester) async {
+      usePhone(tester, const Size(440, 956));
+      await tester.pumpWidget(MaakApp(initialRoute: route));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('Continue with Google'), findsOneWidget);
+
+      AppSettings.instance.setLanguage('ar');
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('المتابعة باستخدام جوجل'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
   }
 
   testWidgets('splash moves on to welcome', (tester) async {

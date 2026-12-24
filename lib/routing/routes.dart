@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Names of all 43 screens, in the order of the design.
+/// Names of the 43 passenger and sign-in screens, in the order of the design.
 abstract final class Routes {
   static const splash = '/';
   static const welcome = '/welcome';

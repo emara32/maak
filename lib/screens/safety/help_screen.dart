@@ -38,7 +38,7 @@ class _HelpScreenState extends State<HelpScreen> {
       title: 'Help & Support',
       children: [
         Container(
-          padding: const EdgeInsets.fromLTRB(8, 12, 14, 0),
+          padding: const EdgeInsetsDirectional.fromSTEB(8, 12, 14, 0),
           decoration: BoxDecoration(
             color: AppColors.softMint,
             borderRadius: BorderRadius.circular(22),
@@ -56,8 +56,8 @@ class _HelpScreenState extends State<HelpScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("We're here for you", style: AppText.semi(17)),
-                    Text(
+                    TrText("We're here for you", style: AppText.semi(17)),
+                    TrText(
                       'Our support team is ready to help with every journey.',
                       style: AppText.regular(13.5),
                     ),
@@ -147,9 +147,9 @@ class _HelpScreenState extends State<HelpScreen> {
         children: [
           IconTile(icon, tone: tone, size: 44, radius: 13),
           const SizedBox(height: 10),
-          Text(title, style: AppText.semi(15)),
+          TrText(title, style: AppText.semi(15)),
           const SizedBox(height: 4),
-          Text(subtitle, style: AppText.regular(13)),
+          TrText(subtitle, style: AppText.regular(13)),
         ],
       ),
     );
@@ -164,13 +164,13 @@ class _HelpScreenState extends State<HelpScreen> {
       child: InkWell(
         onTap: () => setState(() => _open = open ? -1 : i),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 13, 14, 13),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 13, 14, 13),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Expanded(child: Text(question, style: AppText.semi(15))),
+                  Expanded(child: TrText(question, style: AppText.semi(15))),
                   const SizedBox(width: 10),
                   AnimatedRotation(
                     turns: open ? 0.5 : 0,
@@ -194,7 +194,7 @@ class _HelpScreenState extends State<HelpScreen> {
               ),
               if (open) ...[
                 const SizedBox(height: 10),
-                Text(answer, style: AppText.regular(14.5)),
+                TrText(answer, style: AppText.regular(14.5)),
               ],
             ],
           ),
@@ -222,9 +222,9 @@ class _HelpScreenState extends State<HelpScreen> {
         children: [
           AppIcon(icon, size: 26, color: ink),
           const SizedBox(height: 6),
-          Text(title, style: AppText.semi(16.5, color: ink)),
+          TrText(title, style: AppText.semi(16.5, color: ink)),
           const SizedBox(height: 4),
-          Text(subtitle, style: AppText.medium(13, color: ink)),
+          TrText(subtitle, style: AppText.medium(13, color: ink)),
         ],
       ),
     );

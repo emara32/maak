@@ -29,8 +29,8 @@ class SettingsScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Ahmed Mohamed', style: AppText.semi(17)),
-                    Text(
+                    TrText('Ahmed Mohamed', style: AppText.semi(17)),
+                    TrText(
                       'Manage your account',
                       style: AppText.medium(13, color: AppColors.emeraldText),
                     ),
@@ -73,7 +73,7 @@ class SettingsScreen extends StatelessWidget {
               AppIcons.globe,
               'Language',
               tone: Tone.turquoise,
-              value: 'English',
+              value: AppSettings.instance.isArabic ? 'العربية' : 'English',
               onTap: () => open(Routes.language),
             ),
             SettingRow(
@@ -86,8 +86,8 @@ class SettingsScreen extends StatelessWidget {
               AppIcons.sun,
               'Appearance',
               tone: Tone.gold,
-              value: 'Light',
-              onTap: () => showMessage(context, 'Light appearance is on.'),
+              value: appearanceName,
+              onTap: () => chooseAppearance(context),
             ),
           ],
         ),
@@ -171,7 +171,7 @@ class SettingsScreen extends StatelessWidget {
           onTap: () => restartAt(context, Routes.welcome),
         ),
         const SizedBox(height: 14),
-        Text(
+        TrText(
           "MA'AK · Version 1.0",
           textAlign: TextAlign.center,
           style: AppText.medium(12.5, color: AppColors.textSoft),
@@ -192,12 +192,12 @@ class _Heading extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(4, 22, 4, 8),
       child: Semantics(
         header: true,
-        label: text,
+        label: tr(text),
         excludeSemantics: true,
-        child: Text(
-          text.toUpperCase(),
+        child: TrText(
+          tr(text).toUpperCase(),
           style: AppText.semi(12.5, color: AppColors.textSoft)
-              .copyWith(letterSpacing: 0.7),
+              .copyWith(letterSpacing: AppText.spaced),
         ),
       ),
     );

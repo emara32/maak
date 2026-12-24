@@ -55,7 +55,7 @@ class HomeScreen extends StatelessWidget {
                   child: Avatar(
                     'avatar_ahmed',
                     background: AppColors.softMint,
-                    border: Border.all(color: AppColors.white, width: 2),
+                    border: Border.all(color: AppColors.onDark, width: 2),
                   ),
                 ),
               ),
@@ -75,13 +75,13 @@ class HomeScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    TrText(
                       'Good Morning, Ahmed',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppText.bold(23, color: AppColors.white),
+                      style: AppText.bold(23, color: AppColors.onDark),
                     ),
-                    Text(
+                    TrText(
                       'Where would you like to go today?',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -160,7 +160,7 @@ class HomeScreen extends StatelessWidget {
         AppCard(
           radius: 18,
           shadow: true,
-          padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 8, 8),
           child: Row(
             children: [
               const IconTile(AppIcons.pinFilled),
@@ -189,7 +189,7 @@ class HomeScreen extends StatelessWidget {
           line: AppColors.emerald,
           lineWidth: 2,
           shadow: true,
-          padding: const EdgeInsets.fromLTRB(22, 9, 10, 9),
+          padding: const EdgeInsetsDirectional.fromSTEB(22, 9, 10, 9),
           onTap: () => go(context, Routes.search),
           child: Row(
             children: [
@@ -198,12 +198,12 @@ class HomeScreen extends StatelessWidget {
                 height: 14,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.darkTeal, width: 4),
+                  border: Border.all(color: AppColors.tealInk, width: 4),
                 ),
               ),
               const SizedBox(width: 14),
               Expanded(
-                child: Text(
+                child: TrText(
                   'Where are you going?',
                   style: AppText.medium(17, color: AppColors.textSoft),
                 ),
@@ -237,7 +237,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             Art(art, width: 46, height: 40),
             const SizedBox(height: 7),
-            Text(
+            TrText(
               label,
               textAlign: TextAlign.center,
               style: AppText.semi(12.5, height: 1.25),
@@ -253,7 +253,7 @@ class HomeScreen extends StatelessWidget {
       color: AppColors.darkTeal,
       line: AppColors.darkTeal,
       shadow: true,
-      padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 14, 14),
       onTap: () => go(context, Routes.accessProfile),
       child: Row(
         children: [
@@ -268,11 +268,11 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                TrText(
                   'Your Accessibility Profile',
-                  style: AppText.semi(15, color: AppColors.white),
+                  style: AppText.semi(15, color: AppColors.onDark),
                 ),
-                Text(
+                TrText(
                   'Your preferences are ready for your next trip.',
                   style: AppText.regular(13, color: AppColors.onBand),
                 ),
@@ -288,7 +288,7 @@ class HomeScreen extends StatelessWidget {
               color: Color(0x24FFFFFF),
               shape: BoxShape.circle,
             ),
-            child: const Chevron(color: AppColors.white),
+            child: const Chevron(color: AppColors.onDark),
           ),
         ],
       ),

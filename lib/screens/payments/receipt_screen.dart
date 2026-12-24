@@ -41,10 +41,10 @@ class ReceiptScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Trip Receipt', style: AppText.semi(18)),
+                        TrText('Trip Receipt', style: AppText.semi(18)),
                         Text.rich(
                           TextSpan(
-                            text: 'Receipt No. ',
+                            text: '${tr('Receipt No.')} ',
                             style: AppText.regular(13),
                             children: [
                               TextSpan(
@@ -86,10 +86,10 @@ class ReceiptScreen extends StatelessWidget {
               _rule,
               Row(
                 children: [
-                  Text('Total', style: AppText.semi(17)),
+                  TrText('Total', style: AppText.semi(17)),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
+                    child: TrText(
                       'EGP 120.00',
                       textAlign: TextAlign.end,
                       style: AppText.bold(26, color: AppColors.emeraldText),
@@ -100,7 +100,7 @@ class ReceiptScreen extends StatelessWidget {
               DetailRow(
                 'Payment Status',
                 '',
-                child: Text(
+                child: TrText(
                   'Paid · Cash',
                   style: AppText.semi(14, color: AppColors.emeraldText),
                 ),
@@ -162,12 +162,12 @@ class _GroupTitle extends StatelessWidget {
           Expanded(
             child: Semantics(
               header: true,
-              label: text,
+              label: tr(text),
               excludeSemantics: true,
-              child: Text(
-                text.toUpperCase(),
+              child: TrText(
+                tr(text).toUpperCase(),
                 style: AppText.semi(12.5, color: AppColors.emeraldText)
-                    .copyWith(letterSpacing: 0.8),
+                    .copyWith(letterSpacing: AppText.spaced),
               ),
             ),
           ),

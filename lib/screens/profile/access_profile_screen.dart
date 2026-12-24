@@ -53,7 +53,7 @@ class _AccessProfileScreenState extends State<AccessProfileScreen> {
         IconTile(AppIcons.wheelchair, tone: Tone.turquoise, filled: true),
       ],
       children: [
-        Text(
+        TrText(
           'Customize your preferences to make every ride comfortable and '
           'suitable for your needs.',
           style: AppText.regular(15),

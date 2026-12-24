@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/tr.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'app_icon.dart';
 import 'app_icons.dart';
+import 'tr_text.dart';
 
 /// Text field with its label above and an icon inside.
 class AppField extends StatefulWidget {
@@ -60,7 +62,7 @@ class _AppFieldState extends State<AppField> {
       decoration: InputDecoration(
         filled: true,
         fillColor: widget.background,
-        hintText: widget.hint,
+        hintText: tr(widget.hint),
         hintStyle: AppText.regular(16),
         constraints: BoxConstraints(minHeight: widget.minHeight),
         contentPadding:
@@ -79,7 +81,7 @@ class _AppFieldState extends State<AppField> {
         prefixIconConstraints: const BoxConstraints(),
         suffixIcon: widget.password
             ? IconButton(
-                tooltip: _hidden ? 'Show password' : 'Hide password',
+                tooltip: tr(_hidden ? 'Show password' : 'Hide password'),
                 onPressed: () => setState(() => _hidden = !_hidden),
                 icon: AppIcon(
                   _hidden ? AppIcons.eye : AppIcons.eyeOff,
@@ -91,7 +93,7 @@ class _AppFieldState extends State<AppField> {
             : widget.trailing,
         enabledBorder: OutlineInputBorder(
           borderRadius: corners,
-          borderSide: const BorderSide(color: Color(0xFFD3E3DE), width: 1.5),
+          borderSide: const BorderSide(color: AppColors.fieldLine, width: 1.5),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: corners,
@@ -100,7 +102,7 @@ class _AppFieldState extends State<AppField> {
       ),
     );
     final named = Semantics(
-      label: widget.label ?? widget.semanticLabel,
+      label: tr(widget.label ?? widget.semanticLabel ?? ''),
       child: field,
     );
     if (widget.label == null) return named;
@@ -108,7 +110,7 @@ class _AppFieldState extends State<AppField> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ExcludeSemantics(
-          child: Text(widget.label!, style: AppText.medium(14)),
+          child: TrText(widget.label!, style: AppText.medium(14)),
         ),
         const SizedBox(height: 6),
         named,
@@ -144,7 +146,7 @@ class AppTextArea extends StatelessWidget {
   Widget build(BuildContext context) {
     final corners = BorderRadius.circular(18);
     final field = Semantics(
-      label: label,
+      label: tr(label ?? ''),
       child: TextField(
         controller: controller,
         onChanged: onChanged,
@@ -167,13 +169,13 @@ class AppTextArea extends StatelessWidget {
         decoration: InputDecoration(
           filled: true,
           fillColor: background,
-          hintText: hint,
+          hintText: tr(hint),
           hintMaxLines: 3,
           hintStyle: AppText.regular(15.5),
           contentPadding: const EdgeInsets.all(16),
           enabledBorder: OutlineInputBorder(
             borderRadius: corners,
-            borderSide: const BorderSide(color: Color(0xFFD3E3DE), width: 1.5),
+            borderSide: const BorderSide(color: AppColors.fieldLine, width: 1.5),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: corners,
@@ -186,7 +188,7 @@ class AppTextArea extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ExcludeSemantics(child: Text(label!, style: AppText.medium(14))),
+        ExcludeSemantics(child: TrText(label!, style: AppText.medium(14))),
         const SizedBox(height: 6),
         field,
       ],

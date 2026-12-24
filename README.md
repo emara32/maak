@@ -15,11 +15,15 @@ Riders describe the support they need once, and every booking is matched with a 
 - **Accessibility:** needs profile, accessibility settings, voice assistant and communication tools
 - **Safety:** emergency screen, trusted contacts, trip sharing and caregiver mode
 
-The app has 43 screens that share one design system for colours, type and components.
+- **Driver app:** onboarding, documents, ride requests, live trip, earnings, wallet, vehicle, settings, support and safety
+- **Languages:** English and Arabic, with a full right-to-left layout
+- **Appearance:** light, dark, or the setting of the phone
+
+The app has 174 screens (43 for passengers and sign-in, 131 for drivers) that share one design system for colours, type and components.
 
 ## Getting started
 
-Requires Flutter 3.19 or later. Tested with Flutter 3.50.4 on an Android emulator.
+Requires Flutter 3.27 or later.
 
 ```
 flutter pub get
@@ -32,7 +36,7 @@ flutter run
 flutter test
 ```
 
-The tests open every screen at two phone sizes and fail on any layout overflow. They also check the opening flow and the three-second SOS hold.
+The tests open every screen at two phone sizes, in both languages and appearances, and fail on any layout overflow. They also check the opening flow, the language switch, Google sign-in buttons and the three-second SOS hold.
 
 ## Project structure
 
@@ -42,9 +46,12 @@ lib/
   routing/      route names and navigation
   theme/        colours, text styles and shadows
   widgets/      shared components
-  services/     emergency actions
+  services/     sign-in and emergency actions
+  settings/     language and appearance, saved on the phone
+  l10n/         Arabic text
   screens/
     onboarding/  booking/  ride/  payments/  profile/  safety/  advanced/
+    driver/
 assets/         images, illustrations and fonts
 test/           widget tests
 ```
@@ -53,7 +60,12 @@ test/           widget tests
 
 - The SOS button and emergency call are simulated. **They do not contact anyone.**
 - Sign-in, payments, maps, chat, voice and file uploads are simulated.
-- Language and accessibility settings are not saved or applied across the app.
+- **Continue with Google** is a button only. Connect `lib/services/auth_service.dart` to the `google_sign_in` package, and add Google's own logo as `assets/images/google_logo.png`.
+- Language and appearance are saved and applied. The accessibility settings and the text size are not applied across the app yet.
+
+## Adding text
+
+Write the English text in the screen with `TrText` or `tr()`, and add its Arabic version to `lib/l10n/ar.dart`.
 
 ## Fonts
 

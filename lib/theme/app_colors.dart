@@ -1,46 +1,97 @@
 import 'package:flutter/material.dart';
 
+/// A colour with a light and a dark version.
+///
+/// It can be used anywhere a [Color] is expected, also in `const` widgets.
+/// When [dark] changes, the app is built again, so every screen picks up the
+/// right version.
+class AppColor extends Color {
+  const AppColor(super.value, this.night);
+
+  /// The value shown in dark mode.
+  final int night;
+
+  /// True while the app is in dark mode.
+  static bool dark = false;
+
+  @override
+  double get a => dark ? ((night >> 24) & 0xFF) / 255 : super.a;
+
+  @override
+  double get r => dark ? ((night >> 16) & 0xFF) / 255 : super.r;
+
+  @override
+  double get g => dark ? ((night >> 8) & 0xFF) / 255 : super.g;
+
+  @override
+  double get b => dark ? (night & 0xFF) / 255 : super.b;
+}
+
 /// Colour tokens of the MA'AK design system.
 abstract final class AppColors {
-  // Brand
+  // Brand. These keep their value in dark mode.
   static const deepTeal = Color(0xFF073F40);
-  static const darkTeal = Color(0xFF07585A);
   static const emerald = Color(0xFF16B89A);
   static const mint = Color(0xFF42E6C1);
-  static const softMint = Color(0xFFD9F8EF);
   static const gold = Color(0xFFFFC83D);
+  static const turquoise = Color(0xFF2BB5C3);
+  static const errorRed = Color(0xFFE5484D);
+  static const emergency = Color(0xFFCE3237);
+
+  /// Text and icons on teal and red, in both modes.
+  static const onDark = Color(0xFFFFFFFF);
+  static const onBand = Color(0xFFBFE8DF);
 
   // Surfaces and text
-  static const cream = Color(0xFFFFFDF5);
-  static const white = Color(0xFFFFFFFF);
-  static const text = Color(0xFF183A3A);
-  static const outline = Color(0xFF718582);
-  static const border = Color(0xFFE2EEEA);
-  static const borderStrong = Color(0xFFA9C2BC);
-  static const errorRed = Color(0xFFE5484D);
+  static const darkTeal = AppColor(0xFF07585A, 0xFF0B4749);
+  static const tealInk = AppColor(0xFF07585A, 0xFF74E6CB);
+  static const cream = AppColor(0xFFFFFDF5, 0xFF08292B);
+  static const white = AppColor(0xFFFFFFFF, 0xFF0F3A3C);
+  static const text = AppColor(0xFF183A3A, 0xFFEAF6F2);
+  static const outline = AppColor(0xFF718582, 0xFF9DB9B2);
+  static const track = Color(0xFF718582);
+  static const border = AppColor(0xFFE2EEEA, 0xFF1E5052);
+  static const borderStrong = AppColor(0xFFA9C2BC, 0xFF4B7B79);
+  static const fieldLine = AppColor(0xFFC3D6D0, 0xFF3A6A69);
+  static const dash = AppColor(0xFF9CC2BB, 0xFF4B8580);
 
   // Shades that keep small text readable (at least 4.5:1)
-  static const textSoft = Color(0xFF5A6E6B);
-  static const emeraldText = Color(0xFF087566);
-  static const emergency = Color(0xFFCE3237);
-  static const redText = Color(0xFFC92C31);
-  static const goldText = Color(0xFF7A5600);
-  static const turquoise = Color(0xFF2BB5C3);
-  static const turquoiseText = Color(0xFF0B6E78);
+  static const textSoft = AppColor(0xFF5A6E6B, 0xFFA9C6BF);
+  static const emeraldText = AppColor(0xFF087566, 0xFF74E6CB);
+  static const redText = AppColor(0xFFC92C31, 0xFFFFA3A7);
+  static const goldText = AppColor(0xFF7A5600, 0xFFFFD873);
+  static const turquoiseText = AppColor(0xFF0B6E78, 0xFF86DCE6);
 
   // Tints
-  static const mintSurface = Color(0xFFE9FAF4);
-  static const mintSelected = Color(0xFFF1FCF8);
-  static const mintBorder = Color(0xFFA6E9D5);
-  static const turquoiseTint = Color(0xFFDFF3F5);
-  static const turquoiseSurface = Color(0xFFEAF7F8);
-  static const goldTint = Color(0xFFFFF3CF);
-  static const goldSurface = Color(0xFFFFF9E6);
-  static const neutral = Color(0xFFEDF5F2);
-  static const neutralSoft = Color(0xFFF3F9F7);
-  static const redTint = Color(0xFFFDEBEC);
-  static const mapLand = Color(0xFFEAF4F0);
-  static const onBand = Color(0xFFBFE8DF);
+  static const softMint = AppColor(0xFFD9F8EF, 0xFF12524C);
+  static const mintSurface = AppColor(0xFFE9FAF4, 0xFF11504A);
+  static const mintSelected = AppColor(0xFFF1FCF8, 0xFF11504A);
+  static const mintBorder = AppColor(0xFFA6E9D5, 0xFF2F7F72);
+  static const mintRing = AppColor(0xFFC4F2E4, 0xFF1C6459);
+  static const turquoiseTint = AppColor(0xFFDFF3F5, 0xFF134A53);
+  static const turquoiseSurface = AppColor(0xFFEAF7F8, 0xFF11454C);
+  static const turquoiseLine = AppColor(0xFFB9E3E7, 0xFF256771);
+  static const goldTint = AppColor(0xFFFFF3CF, 0xFF4A3F17);
+  static const goldSurface = AppColor(0xFFFFF9E6, 0xFF3F3817);
+  static const goldLine = AppColor(0xFFFFE9A8, 0xFF5A4D1E);
+  static const neutral = AppColor(0xFFEDF5F2, 0xFF17474A);
+  static const neutralSoft = AppColor(0xFFF3F9F7, 0xFF133F42);
+  static const redTint = AppColor(0xFFFDEBEC, 0xFF522629);
+  static const redRing = AppColor(0xFFF7C9CC, 0xFF6B3337);
+  static const redLine = AppColor(0xFFEFA9AD, 0xFF8A4448);
+
+  /// Unselected cards on a coloured panel.
+  static const glass = AppColor(0xA6FFFFFF, 0xFF0F3A3C);
+
+  // Maps
+  static const mapLand = AppColor(0xFFEAF4F0, 0xFF0E3437);
+  static const mapBlock = AppColor(0xFFD6E7E0, 0xFF154649);
+  static const mapPark = AppColor(0xFFBDEBD3, 0xFF1B6353);
+  static const mapRoad = AppColor(0xFFFFFFFF, 0xFF2A6466);
+  static const mapText = AppColor(0xFF48605D, 0xFFC6DDD7);
+
+  /// Drawings with thin dark lines sit on this plate in dark mode.
+  static const plate = Color(0xFFEAF6F2);
 }
 
 /// The colour families used by icon tiles, chips, panels and options.
@@ -48,13 +99,13 @@ enum Tone {
   emerald(AppColors.softMint, AppColors.emeraldText, AppColors.emerald,
       AppColors.mintSurface, AppColors.mintBorder),
   turquoise(AppColors.turquoiseTint, AppColors.turquoiseText,
-      AppColors.turquoise, AppColors.turquoiseSurface, Color(0xFFB9E3E7)),
+      AppColors.turquoise, AppColors.turquoiseSurface, AppColors.turquoiseLine),
   gold(AppColors.goldTint, AppColors.goldText, AppColors.gold,
-      AppColors.goldSurface, Color(0xFFFFE9A8)),
+      AppColors.goldSurface, AppColors.goldLine),
   neutral(AppColors.neutral, AppColors.text, AppColors.darkTeal,
       AppColors.neutralSoft, AppColors.border),
   red(AppColors.redTint, AppColors.redText, AppColors.emergency,
-      AppColors.redTint, Color(0xFFEFA9AD));
+      AppColors.redTint, AppColors.redLine);
 
   const Tone(this.tint, this.ink, this.fill, this.surface, this.line);
 
@@ -76,6 +127,6 @@ enum Tone {
   /// Text and icons on [fill].
   Color get onFill =>
       this == Tone.red || this == Tone.neutral
-          ? AppColors.white
+          ? AppColors.onDark
           : AppColors.deepTeal;
 }

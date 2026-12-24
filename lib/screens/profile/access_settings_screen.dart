@@ -49,7 +49,7 @@ class _AccessSettingsScreenState extends State<AccessSettingsScreen> {
     return AppScreen(
       title: 'Accessibility Settings',
       children: [
-        Text(
+        TrText(
           "Make MA'AK easier and more comfortable to use.",
           style: AppText.regular(15),
         ),
@@ -170,8 +170,8 @@ class _AccessSettingsScreenState extends State<AccessSettingsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: AppText.semi(15)),
-              Text(subtitle, style: AppText.regular(13)),
+              TrText(title, style: AppText.semi(15)),
+              TrText(subtitle, style: AppText.regular(13)),
             ],
           ),
         ),
@@ -202,14 +202,14 @@ class _AccessSettingsScreenState extends State<AccessSettingsScreen> {
           ),
           Row(
             children: [
-              Text('A', style: AppText.semi(13)),
+              TrText('A', style: AppText.semi(13)),
               Expanded(
                 child: SliderTheme(
                   data: SliderTheme.of(context).copyWith(
                     trackHeight: 8,
                     activeTrackColor: AppColors.emerald,
-                    inactiveTrackColor: const Color(0xFFD3E3DE),
-                    thumbColor: AppColors.darkTeal,
+                    inactiveTrackColor: AppColors.fieldLine,
+                    thumbColor: AppColors.tealInk,
                     overlayColor: const Color(0x2216B89A),
                     activeTickMarkColor: Colors.transparent,
                     inactiveTickMarkColor: Colors.transparent,
@@ -219,13 +219,13 @@ class _AccessSettingsScreenState extends State<AccessSettingsScreen> {
                     max: 3,
                     divisions: 3,
                     semanticFormatterCallback: (value) =>
-                        'Text size: ${_sizes[value.round()].$1}',
+                        trf('Text size: {0}', [_sizes[value.round()].$1]),
                     onChanged: (value) =>
                         setState(() => _size = value.round()),
                   ),
                 ),
               ),
-              Text('A', style: AppText.semi(23)),
+              TrText('A', style: AppText.semi(23)),
             ],
           ),
           Container(
@@ -234,7 +234,7 @@ class _AccessSettingsScreenState extends State<AccessSettingsScreen> {
               color: AppColors.neutralSoft,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Text(
+            child: TrText(
               'Your driver is arriving in 3 minutes.',
               style: AppText.medium(points),
             ),
